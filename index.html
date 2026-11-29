@@ -4,97 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Tracker - Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("darkToggle")==="true"?"dark":"light");}catch(e){}</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
-        /* ===== HERO CARD MINI ===== */
-        .hero-info-box{
-            display:flex;
-            align-items:center;
-            gap:18px;
-            background:rgba(255,255,255,.1);
-            padding:18px;
-            border-radius:22px;
-            backdrop-filter:blur(12px);
-            min-width:260px;
-            transition:.3s;
-        }
-        
-        .hero-info-box:hover{
-            background:rgba(255,255,255,.16);
-        }
-        
-        .hero-icon{
-            width:64px;
-            height:64px;
-            border-radius:18px;
-            background:rgba(255,255,255,.13);
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            font-size:26px;
-            color:white;
-        }
-        
-        .hero-info-text{
-            display:flex;
-            flex-direction:column;
-        }
-        
-        .hero-label{
-            font-size:16px;
-            opacity:.8;
-        }
-        
-        .hero-value{
-            font-size:22px;
-            font-weight:700;
-        }
-        
-        .hero-quote{
-            margin-top:25px;
-            width:max-content;
-            background:rgba(255,255,255,.1);
-            padding:18px 28px;
-            border-radius:22px;
-            display:flex;
-            align-items:center;
-            gap:15px;
-            font-size:20px;
-        }
-        
-        .hero-quote i{
-            font-size:24px;
-        }
-        
-        /* tombol hapus merah */
-        .btn-del{
-            width:34px;
-            height:34px;
-            border:none;
-            background:rgba(239,68,68,.15);
-            border-radius:50%;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            cursor:pointer;
-            transition:.3s;
-        }
-        
-        .btn-del i{
-            color:#ef4444 !important;
-        }
-        
-        .btn-del:hover{
-            background:#ef4444;
-        }
-        
-        .btn-del:hover i{
-            color:white !important;
-        }
-        
-        /* ==================== MULTICOLOR PALETTE ENGINE ==================== */
+        /* ==================== PALET & TEMA ==================== */
         :root {
             --bg-main: #f4f7fc;
             --bg-card: #ffffff;
@@ -103,15 +18,14 @@
             --border: #e2e8f0;
             --transition-speed: 0.3s;
 
-            /* Warna Ikonik Masing-masing Komponen */
-            --brand-color: #f59e0b;      
-            --hero-blue: #2563eb;        
-            --target-red: #ef4444;       
-            --success-green: #10b981;    
-            --chart-purple: #8b5cf6;     
-            --calendar-teal: #14b8a6;    
+            --brand-color: #f59e0b;
+            --hero-blue: #2563eb;
+            --target-red: #ef4444;
+            --success-green: #10b981;
+            --chart-purple: #8b5cf6;
+            --calendar-teal: #14b8a6;
+            --tier-70: #0ea5e9;
         }
-
         [data-theme="dark"] {
             --bg-main: #0f172a;
             --bg-card: #1e293b;
@@ -122,340 +36,258 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; transition: background-color var(--transition-speed); padding-bottom: 60px; }
-        
-        /* Layout Grid */
-        .dashboard-container { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 20px; max-width: 1400px; margin: 0 auto; }
+        button { font-family: inherit; color: inherit; }
+
+        /* ==================== LAYOUT ==================== */
+        .dashboard-container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .main-content { display: flex; flex-direction: column; gap: 20px; }
+        .col-left, .col-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
         @media (min-width: 1024px) {
-            .dashboard-container { grid-template-columns: 280px 1fr; }
-            .main-content { grid-column: 2; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
-            .col-left { grid-column: span 7; display: flex; flex-direction: column; gap: 20px; }
-            .col-right { grid-column: span 5; display: flex; flex-direction: column; gap: 20px; }
+            .main-content { display: grid; grid-template-columns: repeat(12, 1fr); }
+            .col-left { grid-column: span 7; }
+            .col-right { grid-column: span 5; }
+            .hero-widget, .reminder-banner { grid-column: span 12; }
         }
 
-        /* Topbar & Header */
+        /* ==================== TOPBAR ==================== */
         .topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+        .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .topbar-right { display: flex; align-items: center; gap: 14px; }
         .profile-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .avatar { width: 42px; height: 42px; background: var(--hero-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; }
+        .avatar { width: 42px; height: 42px; background: var(--hero-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; flex-shrink: 0; }
+        .topbar-info-bar { background: rgba(37,99,235,.08); border: 1px solid rgba(37,99,235,.15); padding: 5px 12px; border-radius: 8px; display: flex; gap: 12px; align-items: center; font-size: .78rem; font-weight: 600; margin-top: 6px; }
+        .topbar-info-bar .sep { color: var(--border); }
+        #timeRemaining { color: var(--target-red); font-weight: 700; }
+        #greeting { font-size: 1.2rem; font-weight: 700; }
 
-        /* Card Base */
-        .card { background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border); padding: 20px; transition: transform 0.2s; position: relative; }
+        .sync-dot { width: 10px; height: 10px; border-radius: 50%; background: #94a3b8; display: inline-block; flex-shrink: 0; }
+        .sync-dot.ok { background: var(--success-green); }
+        .sync-dot.syncing { background: var(--brand-color); animation: pulse 1s infinite; }
+        .sync-dot.offline { background: var(--target-red); }
+        @keyframes pulse { 50% { opacity: .35; } }
+
+        /* ==================== KARTU ==================== */
+        .card { background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border); padding: 20px; position: relative; }
         .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
 
-        /* Hero Banner Widget */
-        .hero-widget { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; display: flex; justify-content: space-between; align-items: center; overflow: hidden; grid-column: span 12; }
+        .hero-widget { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; display: flex; justify-content: space-between; align-items: center; overflow: hidden; }
         .hero-text h1 { font-size: 1.8rem; margin-bottom: 5px; }
-        .hero-chart-box { width: 100px; height: 100px; position: relative; }
+        .hero-chart-box { width: 100px; height: 100px; position: relative; flex-shrink: 0; }
         .hero-percent { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 1.2rem; }
 
-        /* Task & Agenda Styling */
-        .task-item, .agenda-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--bg-main); border-radius: 12px; margin-bottom: 8px; border-left: 4px solid var(--hero-blue); }
-        .task-item.done { border-left-color: var(--success-green); opacity: 0.7; }
-        .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
-        .task-left { display: flex; align-items: center; gap: 10px; }
-        
-        /* Agenda Specific Colors */
-        .agenda-item.urgent { border-left-color: var(--target-red); background: rgba(239, 68, 68, 0.05); }
-        .agenda-item.completed { border-left-color: var(--success-green); opacity: 0.6; }
-        .agenda-item.completed .agenda-text { text-decoration: line-through; }
-        .agenda-date { font-size: 0.8rem; color: var(--text-muted); display: block; }
+        /* ==================== HABIT & AGENDA ==================== */
+        .flex-col { display: flex; flex-direction: column; gap: 8px; }
+        .progress-track { width: 100%; background: var(--border); height: 6px; border-radius: 10px; margin-bottom: 15px; overflow: hidden; }
+        #bar { width: 0%; height: 100%; background: var(--success-green); transition: width .3s ease; }
 
-        /* Inputs & Buttons */
+        .task-item, .agenda-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--bg-main); border-radius: 12px; border-left: 4px solid var(--hero-blue); }
+        .task-item.done { border-left-color: var(--success-green); opacity: .75; }
+        .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
+        .task-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
+        .task-left input { width: 18px; height: 18px; flex-shrink: 0; cursor: pointer; }
+        .task-text { overflow-wrap: anywhere; }
+        .task-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .task-xp { font-size: .8rem; color: var(--text-muted); font-weight: 600; }
+        .icon-del, .btn-del { width: 34px; height: 34px; border: none; background: rgba(239,68,68,.12); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: .2s; flex-shrink: 0; }
+        .icon-del i, .btn-del i { color: #ef4444; }
+        .icon-del:hover, .btn-del:hover { background: #ef4444; }
+        .icon-del:hover i, .btn-del:hover i { color: #fff; }
+        .empty-note { font-size: .88rem; color: var(--text-muted); text-align: center; padding: 14px 0; }
+
+        .agenda-item.urgent { border-left-color: var(--target-red); background: rgba(239,68,68,.06); }
+        .agenda-item.completed { border-left-color: var(--success-green); opacity: .6; }
+        .agenda-item.completed .agenda-text { text-decoration: line-through; }
+        .agenda-text { font-weight: 600; overflow-wrap: anywhere; display: block; }
+        .agenda-date { font-size: .8rem; color: var(--text-muted); display: block; }
+
         .input-group { display: flex; gap: 8px; margin-top: 10px; }
-        .input-control { flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); }
+        .input-control { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); }
         .btn { padding: 10px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
         .btn-primary { background: var(--hero-blue); color: white; }
         .btn-success { background: var(--success-green); color: white; }
-        .btn-add-trigger { background: transparent; color: var(--hero-blue); border: 1px dashed var(--hero-blue); width: 100%; justify-content: center; margin-top: 5px; }
+        .btn-add-trigger { background: transparent; color: var(--hero-blue); border: 1px dashed var(--hero-blue); width: 100%; justify-content: center; margin-top: 10px; }
 
-        /* Grid Statistik */
+        /* ==================== STATISTIK ==================== */
         .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         .stat-box { background: var(--bg-main); padding: 14px; border-radius: 12px; text-align: center; }
-        .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+        .stat-label { font-size: .8rem; color: var(--text-muted); }
+        .stat-sub { font-size: .7rem; color: var(--text-muted); margin-top: 2px; }
+        .stat-val { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
 
-        /* Matrix Kalender Mini */
+        /* ==================== TINGKAT WARNA (dipakai bersama) ==================== */
+        .t100 { --tier: var(--success-green); }
+        .t70  { --tier: var(--tier-70); }
+        .t40  { --tier: var(--brand-color); }
+        .t1   { --tier: var(--target-red); }
+        .t0   { --tier: var(--text-muted); }
+
+        /* ==================== WEEKLY SCORE ==================== */
+        .wk-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .wk-title { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; letter-spacing: -.01em; }
+        .wk-title svg { width: 26px; height: 26px; flex-shrink: 0; }
+        .wk-nav { display: flex; align-items: center; gap: 8px; }
+        .wk-nav button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-main); cursor: pointer; font-size: .7rem; display: flex; align-items: center; justify-content: center; }
+        .wk-nav button:disabled { opacity: .35; cursor: default; }
+        .wk-period { text-align: right; line-height: 1.25; }
+        .wk-period span { display: block; color: var(--text-muted); font-size: 1rem; }
+        .wk-period small { display: block; color: var(--text-muted); font-size: .72rem; opacity: .85; }
+        .wk-summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
+        .wk-score { font-size: 3.4rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+        .wk-pct { font-size: 1.2rem; font-weight: 600; color: var(--text-muted); margin-left: 3px; }
+        .wk-sub { color: var(--text-muted); font-size: .92rem; margin-top: 8px; }
+        .wk-streak { text-align: right; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+        .wk-streak span { color: var(--text-muted); font-size: .95rem; }
+        .wk-streak strong { font-size: 1.4rem; font-weight: 800; }
+        .wk-rows { display: flex; flex-direction: column; gap: 14px; }
+        .wk-row { display: grid; grid-template-columns: 92px 1fr 46px; align-items: center; gap: 12px; }
+        .wk-day { font-size: .98rem; white-space: nowrap; }
+        .wk-day b { display: inline-block; min-width: 30px; margin-right: 4px; font-weight: 600; color: var(--text-muted); font-size: .8rem; }
+        .wk-bar { height: 8px; background: var(--bg-main); border-radius: 999px; overflow: hidden; }
+        .wk-fill { height: 100%; width: 0; background: var(--tier, var(--success-green)); border-radius: 999px; transition: width .45s ease; }
+        .wk-val { text-align: right; font-weight: 800; font-size: .98rem; }
+        .wk-row.is-today .wk-day { font-weight: 800; color: var(--hero-blue); }
+        .wk-row.is-today .wk-day b { color: var(--hero-blue); }
+        .wk-row.no-data .wk-val { color: var(--text-muted); font-weight: 500; }
+        .wk-row.is-future { opacity: .45; }
+
+        /* ==================== KALENDER MATRIX ==================== */
+        .cal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+        .cal-head .card-title { margin-bottom: 0; color: var(--calendar-teal); }
+        .mini-nav { display: flex; gap: 6px; }
+        .mini-nav button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-main); cursor: pointer; font-size: .7rem; }
+        .mini-nav button:disabled { opacity: .35; cursor: default; }
         .matrix-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-        .calendar-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; background: var(--bg-main); border-radius: 6px; font-weight: 500; }
-        .calendar-day.active-100 { background: var(--success-green); color: white; }
-        .calendar-day.active-50 { background: rgba(16, 185, 129, 0.3); color: var(--text-main); }
+        .cal-dow { text-align: center; font-size: .68rem; color: var(--text-muted); font-weight: 600; }
+        .calendar-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: .8rem; background: var(--bg-main); border-radius: 8px; font-weight: 500; border: 2px solid transparent; }
+        .calendar-day.blank { background: transparent; }
+        .calendar-day.has-data { background: color-mix(in srgb, var(--tier) 24%, transparent); }
+        .calendar-day.t100 { background: var(--success-green); color: #fff; }
+        .calendar-day.t0.has-data { background: transparent; border: 2px dashed var(--text-muted); }
+        .calendar-day.future { opacity: .4; }
+        .calendar-day.today { border-color: var(--hero-blue); font-weight: 800; }
+        .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .68rem; color: var(--text-muted); margin-top: 10px; }
+        .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; background: var(--tier); }
 
-        /* Table History */
+        /* ==================== RIWAYAT ==================== */
         .history-table { width: 100%; border-collapse: collapse; }
-        .history-table td { padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .history-table td { padding: 10px 6px; border-bottom: 1px solid var(--border); }
+        .pct-chip { font-weight: 700; padding: 6px 10px; border-radius: 8px; display: inline-block; text-align: center; min-width: 52px; color: var(--tier); background: color-mix(in srgb, var(--tier) 16%, transparent); }
+        .link-btn { background: none; border: none; color: var(--hero-blue); cursor: pointer; font-size: .82rem; font-weight: 600; margin: 10px auto 0; display: block; }
 
-        /* Sidebar container */
-        .sidebar-container { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--bg-card); border-right: 1px solid var(--border); z-index: 1000; transition: left 0.3s ease; padding: 20px; display: flex; flex-direction: column; }
+        /* ==================== SIDEBAR ==================== */
+        .sidebar-container { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--bg-card); border-right: 1px solid var(--border); z-index: 1000; transition: left .3s ease; padding: 20px; display: flex; flex-direction: column; }
         .sidebar-container.active { left: 0; }
-        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 999; display: none; }
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 999; display: none; }
         .sidebar-overlay.active { display: block; }
+        .sidebar-profile { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+        #profileName { cursor: pointer; }
         .sidebar-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; color: var(--text-main); text-decoration: none; font-weight: 500; margin-bottom: 5px; }
         .sidebar-menu-item:hover, .sidebar-menu-item.active { background: var(--bg-main); color: var(--hero-blue); }
-
-        /* Utility style */
-        .flex-col { display: flex; flex-direction: column; gap: 6px; }
-        .badge-sidebar { background: var(--brand-color); color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; margin-left: auto; }
+        .badge-sidebar { background: var(--brand-color); color: white; padding: 4px 8px; border-radius: 6px; font-size: .75rem; font-weight: bold; margin-left: auto; }
         .dark-toggle-container { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid var(--border); }
+        .sync-line { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--text-muted); margin-bottom: 14px; }
 
-        /* Quick Reminder Banner */
-        .reminder-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #d97706; padding: 12px; border-radius: 12px; margin-bottom: 15px; grid-column: span 12; display: none; flex-direction: column; gap: 5px; }
+        /* ==================== PENGINGAT ==================== */
+        .reminder-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #b45309; padding: 12px; border-radius: 12px; display: none; flex-direction: column; gap: 5px; }
         [data-theme="dark"] .reminder-banner { background: #78350f; border-color: #d97706; color: #fef3c7; }
-        .reminder-banner h4 { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; }
+        .reminder-banner h4 { display: flex; align-items: center; gap: 6px; font-size: .95rem; }
 
-        /* ===== MOBILE RESPONSIVE FIXES ===== */
+        /* ==================== MOBILE ==================== */
         @media (max-width: 767px) {
-            /* Topbar */
-            .topbar {
-                padding: 10px 14px;
-                flex-wrap: nowrap;
-                align-items: center;
-            }
-
-            #greeting {
-                font-size: 1rem !important;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                max-width: 200px;
-            }
-
-            /* Fix topbar info bar overflow */
-            .topbar-info-bar {
-                width: auto !important;
-                max-width: 100% !important;
-                flex-wrap: wrap !important;
-                font-size: 0.68rem !important;
-                gap: 5px !important;
-                padding: 4px 9px !important;
-                row-gap: 2px !important;
-            }
-
-            .topbar > div:first-child {
-                flex: 1;
-                min-width: 0;
-                overflow: hidden;
-            }
-
-            /* Dashboard padding */
-            .dashboard-container {
-                padding: 10px;
-                gap: 10px;
-            }
-
-            /* Make main content stack properly */
-            .main-content {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 12px !important;
-            }
-
-            /* col-left and col-right stack with gaps */
-            .col-left,
-            .col-right {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 12px !important;
-                width: 100% !important;
-            }
-
-            /* Card sizing */
-            .card {
-                padding: 14px 13px;
-                border-radius: 12px;
-            }
-
-            .card-title {
-                font-size: 1rem;
-            }
-
-            /* Hero widget */
-            .hero-widget {
-                padding: 16px;
-                flex-direction: row;
-                gap: 12px;
-                align-items: center;
-            }
-
-            .hero-text h1 {
-                font-size: 2.2rem !important;
-                line-height: 1.1;
-            }
-
-            .hero-chart-box {
-                width: 80px !important;
-                height: 80px !important;
-                flex-shrink: 0;
-            }
-
-            .hero-percent {
-                font-size: 1rem !important;
-            }
-
-            /* Stats grid - 2 cols is fine, reduce padding */
-            .stat-grid {
-                gap: 8px;
-            }
-
-            .stat-box {
-                padding: 11px 10px;
-            }
-
-            .stat-val {
-                font-size: 1.2rem;
-            }
-
-            /* Task items - no text overflow */
-            .task-item {
-                flex-wrap: nowrap;
-                min-width: 0;
-            }
-
-            .task-left {
-                min-width: 0;
-                flex: 1;
-                overflow: hidden;
-            }
-
-            .task-text {
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                max-width: calc(100vw - 160px);
-            }
-
-            /* Prevent iOS auto-zoom on input focus */
-            .input-control {
-                font-size: 16px !important;
-            }
-
-            /* Buttons - minimum touch target */
-            .btn {
-                min-height: 40px;
-                padding: 9px 14px;
-            }
-
-            .btn-add-trigger {
-                min-height: 40px;
-                padding: 9px 14px;
-            }
-
-            /* Agenda item */
-            .agenda-item {
-                flex-wrap: nowrap;
-                min-width: 0;
-            }
-
-            .agenda-item .task-left {
-                min-width: 0;
-                flex: 1;
-                overflow: hidden;
-            }
-
-            .agenda-text {
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                display: block;
-                max-width: calc(100vw - 120px);
-            }
-
-            /* Calendar matrix - smaller cells */
-            .calendar-day {
-                font-size: 0.72rem;
-            }
-
-            /* History table */
-            .history-table td {
-                padding: 8px 4px;
-                font-size: 0.85rem;
-            }
-
-            /* Trend chart */
-            #trendChart {
-                max-height: 150px;
-            }
-
-            /* Input group - stacks well */
-            .input-group {
-                gap: 6px;
-            }
+            .topbar { padding: 10px 14px; }
+            .topbar-left { flex: 1; }
+            .topbar-left > div { min-width: 0; }
+            #greeting { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .topbar-info-bar { flex-wrap: wrap; font-size: .68rem; gap: 5px; padding: 4px 9px; row-gap: 2px; }
+            .dashboard-container { padding: 10px; }
+            .main-content, .col-left, .col-right { gap: 12px; }
+            .card { padding: 14px 13px; border-radius: 12px; }
+            .card-title { font-size: 1rem; }
+            .hero-widget { padding: 16px; gap: 12px; }
+            .hero-text h1 { font-size: 2.2rem; line-height: 1.1; }
+            .hero-chart-box { width: 80px; height: 80px; }
+            .hero-percent { font-size: 1rem; }
+            .stat-grid { gap: 8px; }
+            .stat-box { padding: 11px 10px; }
+            .stat-val { font-size: 1.2rem; }
+            .input-control { font-size: 16px; }
+            .btn { min-height: 40px; padding: 9px 14px; }
+            .calendar-day { font-size: .72rem; }
+            .history-table td { padding: 8px 4px; font-size: .85rem; }
+            .wk-title { font-size: 1.1rem; gap: 8px; }
+            .wk-title svg { width: 22px; height: 22px; }
+            .wk-nav { gap: 6px; }
+            .wk-period span { font-size: .85rem; }
+            .wk-period small { font-size: .68rem; }
+            .wk-score { font-size: 2.8rem; }
+            .wk-row { grid-template-columns: 94px 1fr 42px; gap: 8px; }
+            .wk-day { font-size: .88rem; }
         }
-
-        /* Extra small screens */
         @media (max-width: 360px) {
-            .topbar-info-bar {
-                font-size: 0.62rem !important;
-                gap: 4px !important;
-            }
-
-            #greeting {
-                font-size: 0.9rem !important;
-                max-width: 160px;
-            }
-
-            .hero-text h1 {
-                font-size: 1.9rem !important;
-            }
+            .topbar-info-bar { font-size: .62rem; gap: 4px; }
+            #greeting { font-size: .9rem; }
+            .hero-text h1 { font-size: 1.9rem; }
+            .task-xp { display: none; }
+            .wk-row { grid-template-columns: 90px 1fr 40px; }
         }
     </style>
 </head>
 <body>
 
     <div class="topbar">
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <button class="btn" onclick="toggleSidebar()" style="padding: 8px 12px; background: var(--bg-main); height: 42px;"><i class="fa-solid fa-bars"></i></button>
-            
+        <div class="topbar-left">
+            <button class="btn" id="menuBtn" aria-label="Buka menu" style="padding: 8px 12px; background: var(--bg-main); height: 42px;"><i class="fa-solid fa-bars"></i></button>
             <div>
-                <h2 id="greeting" style="font-size: 1.2rem; font-weight: 700;">☀️ Selamat Pagi, Umar!</h2>
-                
-                <div class="topbar-info-bar" style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.15); padding: 5px 12px; border-radius: 8px; display: flex; gap: 12px; align-items: center; font-size: 0.78rem; font-weight: 600; margin-top: 6px;">
-                    <span id="dayInfo" style="color: var(--text-main);"><i class="fa-solid fa-calendar" style="margin-right: 4px; color: var(--hero-blue);"></i> Day -- / --</span>
-                    <span style="color: var(--border);">|</span>
-                    <span id="weekInfo" style="color: var(--text-main);"><i class="fa-solid fa-layer-group" style="margin-right: 4px; color: var(--chart-purple);"></i> Week --</span>
-                    <span style="color: var(--border);">|</span>
-                    <span id="timeRemaining" style="color: var(--target-red) !important; font-weight: 700;">⏳ -- j -- m lagi</span>
+                <h2 id="greeting">☀️ Selamat Pagi!</h2>
+                <div class="topbar-info-bar">
+                    <span id="dayInfo"><i class="fa-solid fa-calendar" style="margin-right: 4px; color: var(--hero-blue);"></i> Day -- / --</span>
+                    <span class="sep">|</span>
+                    <span id="weekInfo"><i class="fa-solid fa-layer-group" style="margin-right: 4px; color: var(--chart-purple);"></i> Week --</span>
+                    <span class="sep">|</span>
+                    <span id="timeRemaining">⏳ -- j -- m lagi</span>
                 </div>
             </div>
         </div>
-        
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <div class="profile-area" onclick="toggleSidebar()">
-                <div class="avatar" id="topbarAvatar">U</div>
-            </div>
+        <div class="topbar-right">
+            <span class="sync-dot" id="syncDot" title="Status sinkronisasi"></span>
+            <div class="profile-area" id="profileArea"><div class="avatar" id="topbarAvatar">U</div></div>
         </div>
     </div>
 
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
     <div class="sidebar-container" id="sidebarContainer">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border);">
+        <div class="sidebar-profile">
             <div class="avatar" id="profileAvatar">U</div>
             <div>
-                <h4 id="profileName">Umar</h4>
-                <span style="font-size: 0.8rem; color: var(--text-muted);" id="dayInfoSidebar">Day 0 / 365</span>
+                <h4 id="profileName" title="Klik untuk mengganti nama">Umar</h4>
+                <span style="font-size: .8rem; color: var(--text-muted);" id="dayInfoSidebar">Day 0 / 365</span>
             </div>
         </div>
         <nav style="display: flex; flex-direction: column; flex: 1;">
             <a href="#" class="sidebar-menu-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
             <div class="sidebar-menu-item"><i class="fa-solid fa-trophy"></i> Rank<span class="badge-sidebar" id="sidebarBadge">Level -</span></div>
-            
+
+            <div class="sync-line"><span class="sync-dot" id="syncDot2"></span><span id="syncText">Memeriksa koneksi…</span></div>
             <div class="dark-toggle-container">
-                <span style="font-weight: 500; font-size: 0.9rem;"><i class="fa-solid fa-moon"></i> Dark Mode</span>
-                <input type="checkbox" id="darkThemeCheckbox" onchange="toggleThemeLayout()" style="width: 35px; height: 18px; cursor: pointer;">
+                <span style="font-weight: 500; font-size: .9rem;"><i class="fa-solid fa-moon"></i> Dark Mode</span>
+                <input type="checkbox" id="darkThemeCheckbox" style="width: 35px; height: 18px; cursor: pointer;">
             </div>
         </nav>
     </div>
 
     <div class="dashboard-container">
-        <div class="main-content" style="grid-column: 1 / -1;">
-            
+        <div class="main-content">
+
             <div class="reminder-banner" id="todayReminderBanner">
                 <h4><i class="fa-solid fa-thumbtack"></i> 📌 Pengingat Penting Hari Ini:</h4>
-                <ul id="todayReminderList" style="padding-left: 20px; font-size: 0.9rem; font-weight: 500;"></ul>
+                <ul id="todayReminderList" style="padding-left: 20px; font-size: .9rem; font-weight: 500;"></ul>
             </div>
 
             <div class="card hero-widget">
                 <div class="hero-text">
                     <h1 id="heroPercent">0%</h1>
-                    <p style="font-size: 0.9rem; opacity: 0.9;" id="today">Sabtu, 20 Juni 2026</p>
-                    <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 8px; font-style: italic;" id="motivation">"Discipline today, success tomorrow."</p>
+                    <p style="font-size: .9rem; opacity: .9;" id="today">--</p>
+                    <p style="font-size: .8rem; opacity: .8; margin-top: 8px; font-style: italic;" id="motivation">"Discipline today, success tomorrow."</p>
                 </div>
                 <div class="hero-chart-box">
                     <canvas id="heroCircleChart"></canvas>
@@ -465,33 +297,54 @@
 
             <div class="col-left">
                 <div class="card" id="widget-progress">
-                    <div class="card-title" style="color: var(--success-green);">
-                        <i class="fa-solid fa-circle-check"></i> ✅ Daily Habit Tracker
-                    </div>
-                    <div style="width: 100%; background: var(--border); height: 6px; border-radius: 10px; margin-bottom: 15px; overflow: hidden;">
-                        <div id="bar" style="width: 0%; height: 100%; background: var(--success-green); transition: width 0.3s ease;"></div>
-                    </div>
+                    <div class="card-title" style="color: var(--success-green);"><i class="fa-solid fa-circle-check"></i> ✅ Daily Habit Tracker</div>
+                    <div class="progress-track"><div id="bar"></div></div>
                     <div id="tasks" class="flex-col"></div>
-                    
-                    <button class="btn btn-add-trigger" onclick="focusInput('habit')"><i class="fa-solid fa-plus"></i> Tambah Habit Harian</button>
+
+                    <button class="btn btn-add-trigger" id="btnToggleHabit"><i class="fa-solid fa-plus"></i> Tambah Habit Harian</button>
                     <div class="input-group" id="inputWrapperHabit" style="display: none;">
-                        <input type="text" class="input-control" id="taskInput" placeholder="Nama kebiasaan baru...">
-                        <button class="btn btn-success" onclick="addHabitTemplate()">Simpan</button>
+                        <input type="text" class="input-control" id="taskInput" placeholder="Nama kebiasaan baru..." maxlength="80">
+                        <button class="btn btn-success" id="btnSaveHabit">Simpan</button>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-title" style="color: var(--target-red);">
-                        <i class="fa-solid fa-calendar-days"></i> 📌 Agenda & Pengingat Tanggal
+                <div class="card" id="widget-weekly">
+                    <div class="wk-head">
+                        <div class="wk-title">
+                            <svg viewBox="0 0 26 26" aria-hidden="true">
+                                <rect x="1" y="13" width="7" height="11" rx="1.6" fill="#f59e0b"/>
+                                <rect x="9.5" y="9" width="7" height="15" rx="1.6" fill="#f59e0b"/>
+                                <rect x="18" y="15" width="7" height="9" rx="1.6" fill="#f59e0b"/>
+                                <path d="M13 1.2l1.35 2.75 3.03.44-2.19 2.14.52 3.02L13 8.1l-2.71 1.45.52-3.02-2.19-2.14 3.03-.44z" fill="#f59e0b"/>
+                            </svg>
+                            <span>Weekly Score</span>
+                        </div>
+                        <div class="wk-nav">
+                            <button id="wkPrev" aria-label="Minggu sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="wk-period"><span id="wkLabel">Minggu ini</span><small id="wkRange"></small></div>
+                            <button id="wkNext" aria-label="Minggu berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
                     </div>
+                    <div class="wk-summary">
+                        <div>
+                            <div class="wk-score"><span id="wkScore">0</span><span class="wk-pct">%</span></div>
+                            <div class="wk-sub" id="wkSub">Belum ada data • Best streak 0 hari</div>
+                        </div>
+                        <div class="wk-streak"><span>Streak</span><strong id="wkStreak">0 hari</strong></div>
+                    </div>
+                    <div class="wk-rows" id="wkRows"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title" style="color: var(--target-red);"><i class="fa-solid fa-calendar-days"></i> 📌 Agenda & Pengingat Tanggal</div>
                     <div id="agendaContainer" class="flex-col"></div>
-                    
-                    <button class="btn btn-add-trigger" style="color: var(--target-red); border-color: var(--target-red);" onclick="focusInput('agenda')"><i class="fa-solid fa-plus"></i> Tambah Agenda Baru</button>
+
+                    <button class="btn btn-add-trigger" style="color: var(--target-red); border-color: var(--target-red);" id="btnToggleAgenda"><i class="fa-solid fa-plus"></i> Tambah Agenda Baru</button>
                     <div class="input-group" id="inputWrapperAgenda" style="display: none; flex-direction: column;">
-                        <input type="text" class="input-control" id="agendaInputTitle" placeholder="Isi agenda (cth: Bayar UKT, Ujian UTBK)..." style="width:100%;">
+                        <input type="text" class="input-control" id="agendaInputTitle" placeholder="Isi agenda (cth: Bayar UKT, Ujian UTBK)..." maxlength="120" style="width:100%;">
                         <div style="display:flex; gap:8px; width:100%; margin-top:5px;">
                             <input type="date" class="input-control" id="agendaInputDate">
-                            <button class="btn btn-primary" style="background: var(--target-red);" onclick="addUpcomingAgenda()">Tambah</button>
+                            <button class="btn btn-primary" style="background: var(--target-red);" id="btnSaveAgenda">Tambah</button>
                         </div>
                     </div>
                 </div>
@@ -502,31 +355,40 @@
                     <div class="card-title"><i class="fa-solid fa-chart-simple"></i> Statistik & Progress</div>
                     <div class="stat-grid">
                         <div class="stat-box">
-                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Current Streak</div>
+                            <div class="stat-label"><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Current Streak</div>
                             <div class="stat-val" id="streak">0 Hari</div>
-                            <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;" id="bestStreak">Best: 0 Hari</div>
+                            <div class="stat-sub" id="bestStreak">Best: 0 Hari</div>
                         </div>
                         <div class="stat-box">
-                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-shield-halved" style="color: #8b5cf6;"></i> Rank Tier</div>
+                            <div class="stat-label"><i class="fa-solid fa-shield-halved" style="color: #8b5cf6;"></i> Rank Tier</div>
                             <div class="stat-val" style="font-size:1.1rem; padding: 4px 0;" id="achievement">-</div>
                         </div>
                         <div class="stat-box">
-                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-star" style="color: #eab308;"></i> Total XP</div>
+                            <div class="stat-label"><i class="fa-solid fa-star" style="color: #eab308;"></i> Total XP</div>
                             <div class="stat-val" id="xp" style="color: #eab308;">0</div>
-                            <div style="font-size: 0.7rem; color: var(--text-muted);" id="xpNeeded">--</div>
+                            <div class="stat-sub" id="xpNeeded">--</div>
                         </div>
                         <div class="stat-box">
-                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-list-check"></i> Hari Ini</div>
+                            <div class="stat-label"><i class="fa-solid fa-list-check"></i> Hari Ini</div>
                             <div class="stat-val" id="completedTasks" style="font-size:1.2rem;">0 / 0</div>
-                            <div style="font-size: 0.7rem; color: var(--text-muted);" id="taskMiniStatus">0 selesai</div>
+                            <div class="stat-sub" id="taskMiniStatus">0 selesai</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title" style="color: var(--calendar-teal); margin-bottom: 5px;"><i class="fa-solid fa-calendar-days"></i> Juni 2026 Matrix</div>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">Konsistensi Tracker Bulan Ini</span>
+                    <div class="cal-head">
+                        <div class="card-title"><i class="fa-solid fa-calendar-days"></i> <span id="calTitle">Matrix</span></div>
+                        <div class="mini-nav">
+                            <button id="calPrev" aria-label="Bulan sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button id="calNext" aria-label="Bulan berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <span style="font-size: .75rem; color: var(--text-muted);">Konsistensi tracker bulan ini</span>
                     <div class="matrix-grid" id="calendarMatrix"></div>
+                    <div class="legend">
+                        <span class="t100"><i></i>100%</span><span class="t70"><i></i>≥70%</span><span class="t40"><i></i>≥40%</span><span class="t1"><i></i>&lt;40%</span><span>⬚ 0%</span>
+                    </div>
                 </div>
 
                 <div class="card">
@@ -537,471 +399,698 @@
                 <div class="card">
                     <div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Progres Harian</div>
                     <div id="history"></div>
-                    <div id="pieTotalText" style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 10px; display: none;"></div>
-                    <div style="height: 100px; display: none;"><canvas id="pieChart"></canvas></div>
+                    <button class="link-btn" id="historyMore" style="display:none;"></button>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <script>
-        let currentUserName = localStorage.getItem("inputNama") || "Umar";
-        
-        const tzoffset = (new Date()).getTimezoneOffset() * 60000;
-        const todayKey = (new Date(Date.now() - tzoffset)).toISOString().split('T')[0];
+    <script id="core">
+/* =====================================================================
+   CORE — logika murni (tanggal, streak, skor mingguan, merge data).
+   Tidak menyentuh DOM / storage / jaringan, sehingga mudah diuji.
+   Semua tanggal berupa kunci "YYYY-MM-DD" (kalender WIB, bukan UTC).
+   ===================================================================== */
+const WIB_OFFSET_MS = 7 * 3600 * 1000;           // WIB = UTC+7, Indonesia tidak memakai DST
+const DEFAULT_HABITS = [
+    "Bangun tepat waktu", "Olahraga", "Membaca 10 halaman", "Belajar fokus",
+    "Minum air cukup", "Merapikan kamar", "Tidur tepat waktu", "Belajar coding 30 menit", "Jurnal malam"
+];
+const MONTHS_LONG  = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const DAYS_LONG_MON  = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];   // indeks 0 = Senin
+const DAYS_SHORT_MON = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
 
-        document.getElementById("today").innerHTML = new Date().toLocaleDateString("id-ID", { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+const pad = n => String(n).padStart(2, "0");
+const makeKey = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
 
-        const initialDefaultTemplate = [
-            "Bangun tepat waktu", "Olahraga", "Membaca 10 halaman", "Belajar fokus",
-            "Minum air cukup", "Merapikan kamar", "Tidur tepat waktu", "Belajar coding 30 menit", "Jurnal malam"
-        ];
+function parseKey(k) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || "");
+    if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y, m: mo, d };
+}
+function keyToDayNum(k) { const p = parseKey(k); return Math.round(Date.UTC(p.y, p.m - 1, p.d) / 86400000); }
+function dayNumToKey(n) { const d = new Date(n * 86400000); return makeKey(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+function addDays(k, n) { return dayNumToKey(keyToDayNum(k) + n); }
+function dow(k) { return (((keyToDayNum(k) + 3) % 7) + 7) % 7; }       // 0 = Senin … 6 = Minggu (1 Jan 1970 = Kamis)
+function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function daysInYear(y) { return isLeap(y) ? 366 : 365; }
+function dayOfYear(k) { const p = parseKey(k); return keyToDayNum(k) - keyToDayNum(makeKey(p.y, 1, 1)) + 1; }
+function weekStart(k) { return addDays(k, -dow(k)); }                   // Senin
+function isoWeek(k) {                                                    // ISO-8601: minggu mulai Senin, minggu 1 memuat 4 Jan
+    const th = addDays(weekStart(k), 3);
+    return { week: Math.floor((dayOfYear(th) - 1) / 7) + 1, year: parseKey(th).y };
+}
+function isoWeeksInYear(y) { return isoWeek(makeKey(y, 12, 28)).week; }
 
-        let dailyTemplate = JSON.parse(localStorage.getItem("dailyTemplate_tracker") || "[]");
-        if(dailyTemplate.length === 0) {
-            dailyTemplate = [...initialDefaultTemplate];
-        }
+function wibParts(ms) {
+    const d = new Date((ms === undefined ? Date.now() : ms) + WIB_OFFSET_MS);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() };
+}
+function todayKeyNow(ms) { const p = wibParts(ms); return makeKey(p.y, p.m, p.d); }
 
-        let tasks = JSON.parse(localStorage.getItem("tasks_" + todayKey) || "[]");
-        if (tasks.length === 0) {
-            tasks = dailyTemplate.map(t => ({ name: t, done: false }));
-        }
+function formatLong(k)  { const p = parseKey(k); return `${DAYS_LONG_MON[dow(k)]}, ${p.d} ${MONTHS_LONG[p.m - 1]} ${p.y}`; }
+function formatShort(k) { const p = parseKey(k); return `${p.d} ${MONTHS_SHORT[p.m - 1]}`; }
+function formatRange(a, b) {
+    const pa = parseKey(a), pb = parseKey(b);
+    if (pa.y !== pb.y) return `${formatShort(a)} ${pa.y} – ${formatShort(b)} ${pb.y}`;
+    if (pa.m !== pb.m) return `${formatShort(a)} – ${formatShort(b)} ${pb.y}`;
+    return `${pa.d} – ${pb.d} ${MONTHS_SHORT[pb.m - 1]} ${pb.y}`;
+}
 
-        let reminders = JSON.parse(localStorage.getItem("reminders_tracker") || "[]");
-        let history = JSON.parse(localStorage.getItem("history_tracker") || "{}");
-        let xp = parseInt(localStorage.getItem("xp_tracker") || "0");
+/* ---------- progres harian ---------- */
+const countDone = tasks => tasks.filter(t => t.done).length;
+const pctOf = tasks => tasks.length ? Math.round(countDone(tasks) / tasks.length * 100) : 0;
+function tierOf(p) { return p >= 100 ? "t100" : p >= 70 ? "t70" : p >= 40 ? "t40" : p > 0 ? "t1" : "t0"; }
 
-        function toggleSidebar() {
-            const sidebar = document.getElementById("sidebarContainer");
-            const overlay = document.getElementById("sidebarOverlay");
-            sidebar.classList.toggle("active");
-            overlay.classList.toggle("active");
-        }
+/* ---------- streak (dari riwayat, berbasis hari kalender berurutan) ---------- */
+function computeStreaks(history, todayKey) {
+    const full = Object.keys(history).filter(k => parseKey(k) && history[k] >= 100).sort();
+    let best = 0, run = 0, prev = null;
+    for (const k of full) {
+        run = (prev !== null && keyToDayNum(k) === keyToDayNum(prev) + 1) ? run + 1 : 1;
+        if (run > best) best = run;
+        prev = k;
+    }
+    let cur = 0;
+    let k = history[todayKey] >= 100 ? todayKey : addDays(todayKey, -1);   // hari ini belum selesai ≠ streak putus
+    while (history[k] >= 100) { cur++; k = addDays(k, -1); }
+    return { current: cur, best: Math.max(best, cur) };
+}
 
-        function toggleThemeLayout() {
-            const cb = document.getElementById("darkThemeCheckbox");
-            localStorage.setItem("darkToggle", cb.checked ? "true" : "false");
-            document.documentElement.setAttribute("data-theme", cb.checked ? "dark" : "light");
-        }
+/* ---------- skor mingguan: rata-rata hari yang PUNYA data ---------- */
+function weekScore(history, startKey) {
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+        const key = addDays(startKey, i);
+        days.push({ key, idx: i, pct: history[key] === undefined ? null : history[key] });
+    }
+    const have = days.filter(d => d.pct !== null);
+    const avg = have.length ? Math.round(have.reduce((s, d) => s + d.pct, 0) / have.length) : 0;
+    return { days, count: have.length, avg };
+}
 
-        function applyDynamicName(name) {
-            if(!name) name = "Umar";
-            currentUserName = name;
-            document.getElementById("profileName").innerText = name;
-            const initial = name.charAt(0).toUpperCase();
-            document.getElementById("profileAvatar").innerText = initial;
-            document.getElementById("topbarAvatar").innerText = initial;
-            updateClock();
-        }
+/* ---------- normalisasi data (lokal maupun Firebase) ---------- */
+function toArr(v) {
+    if (Array.isArray(v)) return v.filter(x => x != null);
+    if (v && typeof v === "object") return Object.keys(v).sort((a, b) => a - b).map(k => v[k]).filter(x => x != null);
+    return [];
+}
+function normTasks(v) {
+    return toArr(v).map(t => typeof t === "string" ? { name: t, done: false }
+        : (t && typeof t.name === "string") ? { name: t.name, done: !!t.done } : null).filter(Boolean);
+}
+function normHistory(h) {
+    const out = {};
+    if (h && typeof h === "object") for (const k of Object.keys(h)) {
+        if (!parseKey(k)) continue;
+        let v = h[k];
+        if (v && typeof v === "object") v = v.pct;
+        v = Number(v);
+        if (Number.isFinite(v)) out[k] = Math.max(0, Math.min(100, Math.round(v)));
+    }
+    return out;
+}
+function normReminders(v) {
+    return toArr(v).filter(r => r && typeof r.title === "string" && parseKey(r.date))
+        .map((r, i) => ({ id: Number(r.id) || (1700000000000 + i), title: r.title, date: r.date, completed: !!r.completed }));
+}
+function normTs(t) {
+    const out = {};
+    if (t && typeof t === "object") for (const k of Object.keys(t)) if (Number.isFinite(+t[k]) && +t[k] > 0) out[k] = +t[k];
+    return out;
+}
+function normalizeRemote(data) {
+    data = (data && typeof data === "object") ? data : {};
+    const ts = normTs(data.ts);
+    const tasksByDate = {};
+    if (data.tasks && typeof data.tasks === "object") for (const d of Object.keys(data.tasks)) {
+        if (!parseKey(d)) continue;
+        const t = normTasks(data.tasks[d]);
+        if (t.length) tasksByDate[d] = t;
+    }
+    let template = data.dailyTemplate != null ? toArr(data.dailyTemplate).filter(s => typeof s === "string" && s.trim()) : null;
+    if (template === null && ts.template) template = [];             // Firebase membuang array kosong
+    if (template && template.length === 0 && !ts.template) template = null;
+    let reminders = data.reminders != null ? normReminders(data.reminders) : null;
+    if (reminders === null && ts.reminders) reminders = [];
+    const xpN = Number(data.xp);
+    return {
+        template, tasksByDate, history: normHistory(data.history), reminders,
+        xp: data.xp != null && Number.isFinite(xpN) ? Math.max(0, Math.round(xpN)) : null,
+        name: typeof data.nama === "string" && data.nama.trim() ? data.nama.trim().slice(0, 30) : null,
+        ts
+    };
+}
 
-        function save() {
-            localStorage.setItem("tasks_" + todayKey, JSON.stringify(tasks));
-            localStorage.setItem("dailyTemplate_tracker", JSON.stringify(dailyTemplate));
-            localStorage.setItem("reminders_tracker", JSON.stringify(reminders));
-            
-            let done = tasks.filter(t => t.done).length;
-            let pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
-            history[todayKey] = pct;
-            
-            localStorage.setItem("history_tracker", JSON.stringify(history));
-            localStorage.setItem("xp_tracker", xp);
+/* ---------- merge lokal + remote (tidak ada penghapusan tanggal) ---------- */
+function reconcileHistory(st, today) {
+    for (const d of Object.keys(st.tasksByDate)) {
+        const t = st.tasksByDate[d];
+        const done = countDone(t);
+        const authoritative = d === today || (st.ts["t_" + d] > 0);
+        const has = st.history[d] !== undefined;
+        if (done > 0 || (authoritative && has)) st.history[d] = pctOf(t);
+    }
+    return st;
+}
+function mergeStates(L, R, today) {
+    const out = { ts: {} };
+    for (const s of ["template", "reminders", "name", "xp"]) {
+        const lt = L.ts[s] || 0, rt = R.ts[s] || 0, lv = L[s], rv = R[s];
+        let v;
+        if (rv == null) v = lv;
+        else if (lv == null) v = rv;
+        else if (lt > rt) v = lv;
+        else if (rt > lt) v = rv;
+        else v = s === "xp" ? Math.max(lv, rv) : rv;                    // seri → remote (perilaku lama), xp → terbesar
+        out[s] = v === undefined ? null : v;
+        if (Math.max(lt, rt) > 0) out.ts[s] = Math.max(lt, rt);
+    }
+    out.tasksByDate = {};
+    const dates = new Set([...Object.keys(L.tasksByDate), ...Object.keys(R.tasksByDate)]);
+    for (const d of dates) {
+        const l = L.tasksByDate[d], r = R.tasksByDate[d];
+        const lt = L.ts["t_" + d] || 0, rt = R.ts["t_" + d] || 0;
+        if (!r) out.tasksByDate[d] = l;
+        else if (!l) out.tasksByDate[d] = r;
+        else if (rt > lt) out.tasksByDate[d] = r;
+        else if (lt > rt) out.tasksByDate[d] = l;
+        else out.tasksByDate[d] = countDone(r) > countDone(l) ? r : l;
+        if (Math.max(lt, rt) > 0) out.ts["t_" + d] = Math.max(lt, rt);
+    }
+    out.history = { ...R.history };
+    for (const d of Object.keys(L.history)) {
+        out.history[d] = out.history[d] === undefined ? L.history[d] : Math.max(out.history[d], L.history[d]);
+    }
+    return reconcileHistory(out, today);
+}
 
-            let updatePayload = {};
-            updatePayload["tasks/" + todayKey] = tasks;
-            updatePayload["dailyTemplate"] = dailyTemplate;
-            updatePayload["reminders"] = reminders;
-            updatePayload["history"] = history;
-            updatePayload["xp"] = xp;
-            updatePayload["nama"] = currentUserName;
+/* ---------- penanda perubahan yang perlu dikirim ke Firebase ---------- */
+function newDirty() { return { template: false, reminders: false, xp: false, name: false, tasks: new Set(), history: new Set() }; }
+function mergeDirty(a, b) {
+    for (const s of ["template", "reminders", "xp", "name"]) a[s] = a[s] || b[s];
+    b.tasks.forEach(x => a.tasks.add(x)); b.history.forEach(x => a.history.add(x));
+    return a;
+}
+function isDirtyEmpty(d) { return !d.template && !d.reminders && !d.xp && !d.name && !d.tasks.size && !d.history.size; }
+function computeDirty(st, remote) {
+    const d = newDirty();
+    for (const s of ["template", "reminders", "xp", "name"]) {
+        if (st[s] != null && JSON.stringify(st[s]) !== JSON.stringify(remote[s])) d[s] = true;
+    }
+    for (const k of Object.keys(st.tasksByDate)) {
+        if (JSON.stringify(st.tasksByDate[k]) !== JSON.stringify(remote.tasksByDate[k]) && st.tasksByDate[k].length) d.tasks.add(k);
+    }
+    for (const k of Object.keys(st.history)) if (st.history[k] !== remote.history[k]) d.history.add(k);
+    return d;
+}
+// PATCH multi-path: tidak pernah menimpa seluruh node "history"/"tasks", hanya tanggal yang berubah.
+function buildPayload(st, d) {
+    const p = {};
+    if (d.template && st.template) { p.dailyTemplate = st.template; p["ts/template"] = st.ts.template || Date.now(); }
+    if (d.reminders && st.reminders) { p.reminders = st.reminders; p["ts/reminders"] = st.ts.reminders || Date.now(); }
+    if (d.xp && st.xp != null) { p.xp = st.xp; p["ts/xp"] = st.ts.xp || Date.now(); }
+    if (d.name && st.name) { p.nama = st.name; p["ts/name"] = st.ts.name || Date.now(); }
+    d.tasks.forEach(k => { if (st.tasksByDate[k]) { p["tasks/" + k] = st.tasksByDate[k]; if (st.ts["t_" + k]) p["ts/t_" + k] = st.ts["t_" + k]; } });
+    d.history.forEach(k => { if (st.history[k] !== undefined) p["history/" + k] = st.history[k]; });
+    return Object.keys(p).length ? p : null;
+}
 
-            fetch("https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json", { 
-                method: "PATCH", 
-                body: JSON.stringify(updatePayload) 
-            }).catch(err => console.log("Firebase push error:", err));
-        }
+const XP_LEVELS = [
+    { min: 1500, title: "Elite",    next: 3000 },
+    { min: 700,  title: "Warrior",  next: 1500 },
+    { min: 300,  title: "Builder",  next: 700 },
+    { min: 100,  title: "Explorer", next: 300 },
+    { min: 0,    title: "Beginner", next: 100 }
+];
+function getLevel(xp) {
+    const l = XP_LEVELS.find(x => xp >= x.min);
+    return xp >= 3000 ? { title: "Elite", next: null } : l;
+}
+function rankTier(streak) {
+    const T = [[90,"Mythical Immortal 🌟"],[75,"Mythical Glory 🔥"],[60,"Mythical Honor ✨"],[45,"Mythic 🟣"],[30,"Legend 🟠"],
+               [20,"Epic 🟢"],[15,"Grandmaster 🔵"],[10,"Master 🟡"],[5,"Elite ⚪"],[3,"Warrior 🟤"]];
+    const f = T.find(([n]) => streak >= n);
+    return f ? f[1] : "-";
+}
 
-        function focusInput(type) {
-            if(type === 'habit') {
-                const w = document.getElementById("inputWrapperHabit");
-                w.style.display = w.style.display === "flex" ? "none" : "flex";
-                document.getElementById("taskInput").focus();
-            } else {
-                const w = document.getElementById("inputWrapperAgenda");
-                w.style.display = w.style.display === "flex" ? "none" : "flex";
-                document.getElementById("agendaInputTitle").focus();
+    </script>
+    <script id="app">
+/* =====================================================================
+   APP — state, penyimpanan (LocalStorage + Firebase), render.
+   Satu sumber kebenaran:
+     state.tasksByDate[tanggal]  → checklist per tanggal
+     state.history[tanggal]      → persentase harian (angka 0–100)
+   Hero, bar, statistik, grafik, kalender, Weekly Score, riwayat & streak
+   semuanya dibaca dari dua struktur itu lewat renderAll().
+   ===================================================================== */
+const FB_URL = "https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json";
+const LS = { template: "dailyTemplate_tracker", reminders: "reminders_tracker", history: "history_tracker",
+             xp: "xp_tracker", name: "inputNama", dark: "darkToggle", ts: "tracker_ts", tasks: "tasks_" };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const setText = (id, v) => { const el = $(id); if (el && el.textContent !== v) el.textContent = v; };
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { console.warn("LocalStorage gagal:", e); return false; } };
+const jparse = (s, fb) => { try { return s == null ? fb : JSON.parse(s); } catch (e) { return fb; } };
+
+/* ===================== STATE ===================== */
+const state = { today: todayKeyNow(), template: null, tasksByDate: {}, history: {}, reminders: null, xp: null, name: null, ts: {} };
+let dirty = newDirty();
+let weekOffset = 0, monthOffset = 0, historyLimit = 7;
+
+const getTemplate = () => state.template || DEFAULT_HABITS;
+const getTasks = () => state.tasksByDate[state.today] || getTemplate().map(n => ({ name: n, done: false }));
+function mutableTasks() {                               // tanggal hari ini baru "tersimpan" saat pertama kali diubah
+    if (!state.tasksByDate[state.today]) state.tasksByDate[state.today] = getTemplate().map(n => ({ name: n, done: false }));
+    return state.tasksByDate[state.today];
+}
+const getReminders = () => state.reminders || [];
+const getXp = () => state.xp || 0;
+const getName = () => state.name || "Umar";
+
+function touch(sec) { state.ts[sec] = Date.now(); dirty[sec] = true; }
+function touchTasks() { state.ts["t_" + state.today] = Date.now(); dirty.tasks.add(state.today); }
+
+// Hasil harian hanya tercatat bila hari itu benar-benar disentuh (ada yang dicentang atau sudah pernah tercatat).
+function syncTodayHistory() {
+    const t = getTasks(), pct = pctOf(t), k = state.today;
+    if (state.history[k] !== undefined || countDone(t) > 0) {
+        state.history[k] = pct;
+        dirty.history.add(k);
+    }
+}
+
+/* ===================== LOCALSTORAGE ===================== */
+function loadLocal() {
+    const ts = normTs(jparse(lsGet(LS.ts), {}));
+    let tpl = jparse(lsGet(LS.template), null);
+    tpl = Array.isArray(tpl) ? tpl.filter(s => typeof s === "string" && s.trim()) : null;
+    if (tpl && tpl.length === 0 && !ts.template) tpl = null;         // data lama: [] berarti "belum diatur"
+    const tasksByDate = {};
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(LS.tasks)) {
+                const d = k.slice(LS.tasks.length);
+                if (parseKey(d)) tasksByDate[d] = normTasks(jparse(localStorage.getItem(k), []));
             }
         }
+    } catch (e) {}
+    const remRaw = jparse(lsGet(LS.reminders), null);
+    const xpRaw = lsGet(LS.xp);
+    const nm = lsGet(LS.name);
+    return {
+        template: tpl, tasksByDate, history: normHistory(jparse(lsGet(LS.history), {})),
+        reminders: Array.isArray(remRaw) ? normReminders(remRaw) : null,
+        xp: xpRaw != null && Number.isFinite(+xpRaw) ? Math.max(0, Math.round(+xpRaw)) : null,
+        name: nm && nm.trim() ? nm.trim().slice(0, 30) : null, ts
+    };
+}
+function saveLocalCore() {
+    if (state.template) lsSet(LS.template, JSON.stringify(state.template));
+    if (state.reminders) lsSet(LS.reminders, JSON.stringify(state.reminders));
+    lsSet(LS.history, JSON.stringify(state.history));
+    if (state.xp != null) lsSet(LS.xp, String(state.xp));
+    if (state.name) lsSet(LS.name, state.name);
+    lsSet(LS.ts, JSON.stringify(state.ts));
+}
+function saveLocalTasks(dates) {
+    dates.forEach(d => { if (state.tasksByDate[d]) lsSet(LS.tasks + d, JSON.stringify(state.tasksByDate[d])); });
+}
+function saveLocalAll() { saveLocalCore(); saveLocalTasks(Object.keys(state.tasksByDate)); }
 
-        function addHabitTemplate() {
-            let v = document.getElementById("taskInput").value.trim();
-            if (!v) return;
-            dailyTemplate.push(v);
-            tasks.push({ name: v, done: false });
-            document.getElementById("taskInput").value = "";
-            document.getElementById("inputWrapperHabit").style.display = "none";
-            // FIX UTAMA: Panggil update() setelah array template diubah agar langsung sinkron permanen ke Firebase
-            update();
+/* ===================== FIREBASE SYNC ===================== */
+let busy = false, again = null, remoteReady = false, pushTimer = null, retryTimer = null, lastPull = 0;
+
+function setSync(s) {
+    const txt = { ok: "Tersinkron dengan Firebase", syncing: "Menyinkronkan…", offline: "Offline — data aman di perangkat ini" }[s];
+    ["syncDot", "syncDot2"].forEach(id => { const el = $(id); if (el) el.className = "sync-dot " + s; });
+    $("syncDot").title = txt; setText("syncText", txt);
+}
+async function fb(opts) {
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 10000);
+    try {
+        const res = await fetch(FB_URL, { ...(opts || {}), signal: ctrl.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+    } finally { clearTimeout(t); }
+}
+async function pushDirty() {
+    if (isDirtyEmpty(dirty)) return;
+    const snap = dirty; dirty = newDirty();
+    const payload = buildPayload(state, snap);
+    if (!payload) return;
+    try { await fb({ method: "PATCH", body: JSON.stringify(payload) }); }
+    catch (e) { mergeDirty(dirty, snap); throw e; }            // gagal → perubahan tetap antre, tidak hilang
+}
+async function sync(pull) {
+    if (busy) { again = { pull: pull || (again && again.pull) }; return; }
+    busy = true; setSync("syncing");
+    try {
+        if (pull || !remoteReady) {
+            const remote = normalizeRemote(await fb());
+            const merged = mergeStates(state, remote, state.today);
+            Object.assign(state, merged);
+            saveLocalAll();
+            mergeDirty(dirty, computeDirty(state, remote));
+            remoteReady = true; lastPull = Date.now();
+            renderAll();
         }
+        await pushDirty();
+        setSync("ok");
+    } catch (e) {
+        console.warn("Sinkronisasi Firebase gagal:", e);
+        setSync("offline");
+        clearTimeout(retryTimer); retryTimer = setTimeout(() => sync(true), 20000);
+    } finally {
+        busy = false;
+        if (again) { const a = again; again = null; sync(a.pull); }
+    }
+}
+function schedulePush() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => sync(!remoteReady), 500);
+}
 
-        function addUpcomingAgenda() {
-            let title = document.getElementById("agendaInputTitle").value.trim();
-            let dateVal = document.getElementById("agendaInputDate").value;
-            if(!title || !dateVal) return alert("Isi judul agenda dan tanggalnya dulu, Mar!");
+/* ===================== AKSI PENGGUNA ===================== */
+function commit() {
+    syncTodayHistory();
+    saveLocalCore();
+    saveLocalTasks([state.today]);
+    renderAll();
+    schedulePush();
+}
+function toggleTask(i) {
+    const tasks = mutableTasks();
+    if (!tasks[i]) return;
+    tasks[i].done = !tasks[i].done;
+    state.xp = Math.max(0, getXp() + (tasks[i].done ? 10 : -10));
+    touch("xp"); touchTasks(); commit();
+}
+function delTask(i) {
+    const tasks = mutableTasks();
+    if (!tasks[i]) return;
+    if (!confirm("Hapus kebiasaan ini dari daftar harian dan template?")) return;
+    const name = tasks[i].name;
+    tasks.splice(i, 1);
+    state.template = getTemplate().filter(t => t !== name);
+    touch("template"); touchTasks(); commit();
+}
+function addHabit() {
+    const input = $("taskInput"), v = input.value.trim();
+    if (!v) return;
+    if (getTemplate().some(t => t.toLowerCase() === v.toLowerCase())) { alert("Habit dengan nama itu sudah ada."); return; }
+    const hadToday = !!state.tasksByDate[state.today];
+    state.template = [...getTemplate(), v];
+    touch("template");
+    if (hadToday) { state.tasksByDate[state.today].push({ name: v, done: false }); touchTasks(); }
+    input.value = ""; $("inputWrapperHabit").style.display = "none";
+    commit();
+}
+function addAgenda() {
+    const title = $("agendaInputTitle").value.trim(), date = $("agendaInputDate").value;
+    if (!title || !parseKey(date)) { alert("Isi judul agenda dan tanggalnya dulu."); return; }
+    state.reminders = [...getReminders(), { id: Date.now(), title, date, completed: false }];
+    touch("reminders");
+    $("agendaInputTitle").value = ""; $("agendaInputDate").value = ""; $("inputWrapperAgenda").style.display = "none";
+    commit();
+}
+function toggleAgenda(id) {
+    const r = getReminders().find(x => x.id === id);
+    if (!r) return;
+    r.completed = !r.completed;
+    state.xp = Math.max(0, getXp() + (r.completed ? 20 : -20));
+    touch("reminders"); touch("xp"); commit();
+}
+function delAgenda(id) {
+    if (!confirm("Hapus agenda ini?")) return;
+    state.reminders = getReminders().filter(r => r.id !== id);
+    touch("reminders"); commit();
+}
+function renameUser() {
+    const v = prompt("Nama Anda:", getName());
+    if (v === null || !v.trim()) return;
+    state.name = v.trim().slice(0, 30);
+    touch("name"); saveLocalCore(); renderAll(); schedulePush();
+}
+function toggleBox(wrapId, focusId, display) {
+    const w = $(wrapId);
+    w.style.display = w.style.display === "none" ? display : "none";
+    if (w.style.display !== "none") {
+        if (focusId === "agendaInputTitle" && !$("agendaInputDate").value) $("agendaInputDate").value = state.today;
+        $(focusId).focus();
+    }
+}
 
-            reminders.push({
-                id: Date.now(),
-                title: title,
-                date: dateVal,
-                completed: false
-            });
+/* ===================== RENDER ===================== */
+let heroChart = null, trendChart = null;
 
-            document.getElementById("agendaInputTitle").value = "";
-            document.getElementById("agendaInputDate").value = "";
-            document.getElementById("inputWrapperAgenda").style.display = "none";
-            update();
-        }
+function renderClock() {
+    const p = wibParts(), k = state.today, py = parseKey(k).y;
+    const doy = dayOfYear(k), diy = daysInYear(py), wk = isoWeek(k);
+    $("dayInfo").innerHTML = `<i class="fa-solid fa-calendar" style="margin-right:4px;color:var(--hero-blue);"></i> Day ${doy} / ${diy}`;
+    setText("dayInfoSidebar", `Day ${doy} / ${diy}`);
+    $("weekInfo").innerHTML = `<i class="fa-solid fa-layer-group" style="margin-right:4px;color:var(--chart-purple);"></i> Week ${wk.week} / ${isoWeeksInYear(wk.year)}`;
+    const rem = 86400 - (p.h * 3600 + p.mi * 60 + p.s);
+    setText("timeRemaining", `⏳ ${Math.floor(rem / 3600)}j ${Math.floor((rem % 3600) / 60)}m lagi`);
+    const n = getName();
+    const greet = p.h >= 4 && p.h < 11 ? "☀️ Selamat Pagi" : p.h >= 11 && p.h < 15 ? "🌤️ Selamat Siang" : p.h >= 15 && p.h < 18 ? "🌇 Selamat Sore" : "🌙 Selamat Malam";
+    setText("greeting", `${greet}, ${n}!`);
+    setText("today", formatLong(k));
+}
 
-        function toggleTask(i) {
-            let before = tasks[i].done;
-            tasks[i].done = !tasks[i].done;
-            if (!before && tasks[i].done) xp += 10;
-            if (before && !tasks[i].done) xp = Math.max(0, xp - 10);
-            update();
-        }
+function renderTasks() {
+    const tasks = getTasks(), box = $("tasks");
+    if (!tasks.length) { box.innerHTML = `<div class="empty-note">Belum ada habit. Tambahkan yang pertama!</div>`; return; }
+    box.innerHTML = tasks.map((t, i) => `
+        <div class="task-item ${t.done ? "done" : ""}">
+            <label class="task-left"><input type="checkbox" data-toggle="${i}" ${t.done ? "checked" : ""}><span class="task-text">${esc(t.name)}</span></label>
+            <div class="task-right"><span class="task-xp">+10 XP</span>
+                <button class="icon-del" data-del="${i}" aria-label="Hapus habit"><i class="fa-solid fa-trash"></i></button></div>
+        </div>`).join("");
+}
 
-        function toggleAgenda(id) {
-            let idx = reminders.findIndex(r => r.id === id);
-            if(idx !== -1) {
-                reminders[idx].completed = !reminders[idx].completed;
-                if(reminders[idx].completed) xp += 20;
-                else xp = Math.max(0, xp - 20);
-                update();
-            }
-        }
+function renderAgenda() {
+    const box = $("agendaContainer"), list = $("todayReminderList");
+    const items = [...getReminders()].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+    let todayAlerts = "";
+    box.innerHTML = items.length ? items.map(r => {
+        const diff = keyToDayNum(r.date) - keyToDayNum(state.today);
+        let cls = "", badge = `H-${diff}`;
+        if (diff === 0) { badge = "Hari Ini 📌"; cls = "urgent"; if (!r.completed) todayAlerts += `<li>${esc(r.title)}</li>`; }
+        else if (diff === 1) { badge = "Besok! ⚠️"; cls = "urgent"; }
+        else if (diff < 0) badge = "Lewat";
+        if (r.completed) { cls = "completed"; badge = "Selesai"; }
+        return `<div class="agenda-item ${cls}">
+            <label class="task-left"><input type="checkbox" data-agenda="${r.id}" ${r.completed ? "checked" : ""}>
+                <div><span class="agenda-text">${esc(r.title)}</span><span class="agenda-date">${formatShort(r.date)} (${badge})</span></div></label>
+            <button class="btn-del" data-agenda-del="${r.id}" aria-label="Hapus agenda"><i class="fa-solid fa-trash"></i></button>
+        </div>`;
+    }).join("") : `<div class="empty-note">Belum ada agenda.</div>`;
+    list.innerHTML = todayAlerts;
+    $("todayReminderBanner").style.display = todayAlerts ? "flex" : "none";
+}
 
-        function delTask(i) {
-            if (confirm("Hapus target kebiasaan ini dari daftar harian dan template?")) {
-                let nameToRemove = tasks[i].name;
-                tasks.splice(i, 1);
-                dailyTemplate = dailyTemplate.filter(t => t !== nameToRemove);
-                update();
-            }
-        }
+function chartTheme() {
+    const cs = getComputedStyle(document.documentElement);
+    return { text: cs.getPropertyValue("--text-muted").trim() || "#64748b", grid: cs.getPropertyValue("--border").trim() || "#e2e8f0" };
+}
+function renderProgress() {
+    const tasks = getTasks(), done = countDone(tasks), pct = pctOf(tasks);
+    $("bar").style.width = pct + "%";
+    setText("barPercentText", pct + "%");
+    setText("heroPercent", pct + "%");
+    setText("motivation", pct >= 100 ? "Sempurna! Semua habit hari ini selesai 🎉" : pct >= 80 ? "Discipline today, success tomorrow."
+        : pct >= 50 ? "Progress bagus, selesaikan sisanya!" : "Mulai langkah kecilmu dengan selesaikan satu target.");
+    setText("completedTasks", `${done} / ${tasks.length}`);
+    setText("taskMiniStatus", `${done} habit selesai`);
+    if (window.Chart) {
+        if (!heroChart) {
+            heroChart = new Chart($("heroCircleChart"), { type: "doughnut",
+                data: { datasets: [{ data: [pct, 100 - pct], backgroundColor: ["#ffffff", "rgba(255,255,255,0.25)"], borderWidth: 0 }] },
+                options: { cutout: "82%", plugins: { tooltip: { enabled: false }, legend: { display: false } }, events: [] } });
+        } else { heroChart.data.datasets[0].data = [pct, 100 - pct]; heroChart.update(); }
+    }
+}
 
-        function delAgenda(id) {
-            if(confirm("Hapus agenda ini?")) {
-                reminders = reminders.filter(r => r.id !== id);
-                update();
-            }
-        }
+function renderStats() {
+    const st = computeStreaks(state.history, state.today);
+    const xp = getXp(), lvl = getLevel(xp);
+    setText("streak", st.current + " Hari");
+    setText("bestStreak", `Best: ${st.best} Hari`);
+    setText("achievement", rankTier(st.current));
+    setText("xp", xp.toLocaleString("id-ID"));
+    setText("xpNeeded", lvl.next ? `${lvl.next - xp} XP lagi` : "Level maksimum");
+    setText("sidebarBadge", "Level " + lvl.title);
+    return st;
+}
 
-         function renderTasks() {
-            let box = document.getElementById("tasks");
-            box.innerHTML = "";
-            tasks.forEach((t, i) => {
-                box.innerHTML += `
-                <div class="task-item ${t.done ? 'done' : ''}" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--bg-main); border-radius: 12px; margin-bottom: 8px;">
-                    <div class="task-left" style="display: flex; align-items: center; gap: 10px;">
-                        <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${i})">
-                        <span class="task-text">${t.name}</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 12px !important; min-width: max-content;">
-                        <span class="task-xp" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">+10 XP</span>
-                        <button onclick="delTask(${i})" style="display: inline-block !important; background: transparent !important; border: none !important; cursor: pointer !important; padding: 4px 8px !important; visibility: visible !important; opacity: 1 !important; color: #ff0000 !important;">
-                            <i class="fa-solid fa-trash" style="color: #ff0000 !important; font-size: 1rem !important;"></i>
-                        </button>
-                    </div>
-                </div>`;
-            });
-        }
+function earliestKey() {
+    const keys = [...Object.keys(state.history), ...Object.keys(state.tasksByDate)].filter(k => parseKey(k)).sort();
+    return keys.length ? keys[0] : null;
+}
 
-        function renderAgendaAndAlerts() {
-            let container = document.getElementById("agendaContainer");
-            let alertBanner = document.getElementById("todayReminderBanner");
-            let alertList = document.getElementById("todayReminderList");
-            
-            container.innerHTML = "";
-            alertList.innerHTML = "";
-            
-            let hasTodayAlert = false;
-            let sortedAgenda = [...reminders].sort((a,b) => new Date(a.date) - new Date(b.date));
+function renderWeekly(streaks) {
+    const ws = addDays(weekStart(state.today), weekOffset * 7);
+    const w = weekScore(state.history, ws);
+    const rowsBox = $("wkRows");
+    if (rowsBox.children.length !== 7) {
+        rowsBox.innerHTML = Array.from({ length: 7 }, () => `<div class="wk-row"><span class="wk-day"></span><div class="wk-bar"><div class="wk-fill"></div></div><span class="wk-val"></span></div>`).join("");
+    }
+    w.days.forEach((d, i) => {
+        const row = rowsBox.children[i];
+        const future = keyToDayNum(d.key) > keyToDayNum(state.today);
+        row.className = "wk-row " + (d.key === state.today ? "is-today " : "") + (future ? "is-future " : "") + (d.pct === null ? "no-data" : "");
+        row.querySelector(".wk-day").innerHTML = `<b>${DAYS_SHORT_MON[i]}</b>${formatShort(d.key)}`;
+        const fill = row.querySelector(".wk-fill");
+        fill.parentElement.className = "wk-bar " + (d.pct === null ? "" : tierOf(d.pct));
+        fill.style.width = (d.pct === null ? 0 : d.pct) + "%";
+        row.querySelector(".wk-val").textContent = d.pct === null ? "–" : d.pct + "%";
+    });
+    setText("wkScore", String(w.avg));
+    setText("wkSub", `${w.count ? w.count + " dari 7 hari tercatat" : "Belum ada data"} • Best streak ${streaks.best} hari`);
+    setText("wkStreak", `${streaks.current} hari`);
+    setText("wkLabel", weekOffset === 0 ? "Minggu ini" : weekOffset === -1 ? "Minggu lalu" : `Week ${isoWeek(ws).week}`);
+    setText("wkRange", formatRange(ws, addDays(ws, 6)));
+    const ek = earliestKey();
+    $("wkNext").disabled = weekOffset >= 0;
+    $("wkPrev").disabled = !ek || weekStart(ek) >= ws;
+}
 
-            sortedAgenda.forEach(r => {
-                let tDate = new Date(r.date + "T00:00:00");
-                let todayMidnight = new Date(todayKey + "T00:00:00");
-                
-                let diffTime = tDate - todayMidnight;
-                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+function renderCalendar() {
+    const cur = parseKey(state.today);
+    let y = cur.y, m = cur.m + monthOffset;
+    while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; }
+    const lead = dow(makeKey(y, m, 1)), dim = daysInMonth(y, m);
+    setText("calTitle", `${MONTHS_LONG[m - 1]} ${y} Matrix`);
+    let html = DAYS_SHORT_MON.map(d => `<div class="cal-dow">${d}</div>`).join("") + `<div class="calendar-day blank"></div>`.repeat(lead);
+    for (let d = 1; d <= dim; d++) {
+        const key = makeKey(y, m, d), p = state.history[key];
+        const future = keyToDayNum(key) > keyToDayNum(state.today);
+        const cls = ["calendar-day"];
+        if (p !== undefined) cls.push("has-data", tierOf(p));
+        if (future) cls.push("future");
+        if (key === state.today) cls.push("today");
+        html += `<div class="${cls.join(" ")}" title="${formatLong(key)}: ${p === undefined ? "belum ada data" : p + "%"}">${d}</div>`;
+    }
+    $("calendarMatrix").innerHTML = html;
+    const ek = earliestKey(), ep = ek ? parseKey(ek) : null;
+    $("calNext").disabled = monthOffset >= 0;
+    $("calPrev").disabled = !ep || (y * 12 + m) <= (ep.y * 12 + ep.m);
+}
 
-                let stateClass = "";
-                let badgeText = `H-${diffDays}`;
-                
-                if(diffDays === 0) {
-                    badgeText = "Hari Ini 📌";
-                    stateClass = "urgent";
-                    if(!r.completed) {
-                        hasTodayAlert = true;
-                        alertList.innerHTML += `<li>${r.title}</li>`;
-                    }
-                } else if(diffDays === 1) {
-                    badgeText = "Besok! ⚠️";
-                    stateClass = "urgent";
-                } else if(diffDays < 0) {
-                    badgeText = "Lewat";
-                }
+function renderTrend() {
+    if (!window.Chart) return;
+    const keys = Array.from({ length: 7 }, (_, i) => addDays(state.today, i - 6));
+    const labels = keys.map(formatShort);
+    const values = keys.map(k => state.history[k] === undefined ? null : state.history[k]);
+    const th = chartTheme();
+    if (!trendChart) {
+        trendChart = new Chart($("trendChart"), { type: "line",
+            data: { labels, datasets: [{ label: "Progress %", data: values, borderColor: "#8b5cf6", backgroundColor: "rgba(139,92,246,0.08)",
+                fill: true, tension: 0.3, pointBackgroundColor: "#8b5cf6", pointRadius: 4, spanGaps: false }] },
+            options: { maintainAspectRatio: false, plugins: { legend: { display: false } },
+                scales: { y: { min: 0, max: 100, grid: { color: th.grid }, ticks: { color: th.text } }, x: { grid: { display: false }, ticks: { color: th.text } } } } });
+    } else {
+        trendChart.data.labels = labels; trendChart.data.datasets[0].data = values;
+        trendChart.options.scales.y.grid.color = th.grid; trendChart.options.scales.y.ticks.color = th.text; trendChart.options.scales.x.ticks.color = th.text;
+        trendChart.update();
+    }
+}
 
-                if(r.completed) {
-                    stateClass = "completed";
-                    badgeText = "Selesai";
-                }
+function renderHistory() {
+    const keys = Object.keys(state.history).filter(k => parseKey(k) && k <= state.today).sort().reverse();
+    const shown = keys.slice(0, historyLimit);
+    $("history").innerHTML = shown.length ? "<table class='history-table'>" + shown.map(k => {
+        const p = state.history[k], t = state.tasksByDate[k];
+        const detail = t && t.length ? `<span style="font-size:.75rem;color:var(--text-muted);margin-right:8px;">${countDone(t)}/${t.length}</span>` : "";
+        const dn = DAYS_SHORT_MON[dow(k)];
+        return `<tr><td style="font-weight:500;"><i class="fa-regular fa-calendar-check" style="margin-right:6px;color:#3b82f6;"></i>${dn}, ${formatShort(k)}${k === state.today ? " <small style='color:var(--text-muted)'>(hari ini)</small>" : ""}</td>
+            <td style="text-align:right;">${detail}<span class="pct-chip ${tierOf(p)}">${p}%</span></td></tr>`;
+    }).join("") + "</table>" : `<div class="empty-note">Belum ada riwayat. Centang habit pertama untuk memulai.</div>`;
+    const more = $("historyMore");
+    more.style.display = keys.length > 7 ? "block" : "none";
+    more.textContent = historyLimit > 7 ? "Tampilkan lebih sedikit" : `Tampilkan lebih banyak (${keys.length} hari)`;
+}
 
-                let formattedDate = tDate.toLocaleDateString("id-ID", {day: 'numeric', month: 'short'});
+function renderAll() {
+    $("profileName").textContent = getName();
+    const ini = getName().charAt(0).toUpperCase();
+    setText("profileAvatar", ini); setText("topbarAvatar", ini);
+    renderClock();
+    renderTasks();
+    renderAgenda();
+    renderProgress();
+    const streaks = renderStats();
+    renderWeekly(streaks);
+    renderCalendar();
+    renderTrend();
+    renderHistory();
+}
 
-                container.innerHTML += `
-                <div class="agenda-item ${stateClass}">
-                    <div class="task-left">
-                        <input type="checkbox" ${r.completed ? "checked" : ""} onchange="toggleAgenda(${r.id})">
-                        <div>
-                            <span class="agenda-text" style="font-weight:600;">${r.title}</span>
-                            <span class="agenda-date">${formattedDate} (${badgeText})</span>
-                        </div>
-                    </div>
-                    <button class="btn-del" onclick="delAgenda(${r.id})"><i class="fa-solid fa-trash"></i></button>
-                </div>`;
-            });
+/* ===================== PERGANTIAN HARI & TEMA ===================== */
+function tick() {
+    const k = todayKeyNow();
+    if (k !== state.today) {                  // lewat tengah malam WIB → pindah periode, riwayat tetap utuh
+        state.today = k;
+        weekOffset = 0; monthOffset = 0;      // semua komponen pindah ke periode baru
+        renderAll();
+        if (remoteReady) sync(true);
+    } else renderClock();
+}
+function applyTheme() {
+    const dark = lsGet(LS.dark) === "true";
+    $("darkThemeCheckbox").checked = dark;
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    if (window.Chart && trendChart) renderTrend();
+}
+function toggleSidebar() { $("sidebarContainer").classList.toggle("active"); $("sidebarOverlay").classList.toggle("active"); }
 
-            alertBanner.style.display = hasTodayAlert ? "flex" : "none";
-        }
+/* ===================== INIT ===================== */
+function bindEvents() {
+    $("menuBtn").onclick = toggleSidebar; $("profileArea").onclick = toggleSidebar; $("sidebarOverlay").onclick = toggleSidebar;
+    $("profileName").onclick = renameUser;
+    $("darkThemeCheckbox").onchange = e => { lsSet(LS.dark, e.target.checked ? "true" : "false"); applyTheme(); };
+    $("btnToggleHabit").onclick = () => toggleBox("inputWrapperHabit", "taskInput", "flex");
+    $("btnToggleAgenda").onclick = () => toggleBox("inputWrapperAgenda", "agendaInputTitle", "flex");
+    $("btnSaveHabit").onclick = addHabit; $("btnSaveAgenda").onclick = addAgenda;
+    $("taskInput").addEventListener("keydown", e => { if (e.key === "Enter") addHabit(); });
+    $("agendaInputTitle").addEventListener("keydown", e => { if (e.key === "Enter") addAgenda(); });
+    $("tasks").addEventListener("change", e => { const i = e.target.dataset.toggle; if (i !== undefined) toggleTask(+i); });
+    $("tasks").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) delTask(+b.dataset.del); });
+    $("agendaContainer").addEventListener("change", e => { const id = e.target.dataset.agenda; if (id !== undefined) toggleAgenda(+id); });
+    $("agendaContainer").addEventListener("click", e => { const b = e.target.closest("[data-agenda-del]"); if (b) delAgenda(+b.dataset.agendaDel); });
+    $("wkPrev").onclick = () => { weekOffset--; renderAll(); };
+    $("wkNext").onclick = () => { if (weekOffset < 0) { weekOffset++; renderAll(); } };
+    $("calPrev").onclick = () => { monthOffset--; renderCalendar(); };
+    $("calNext").onclick = () => { if (monthOffset < 0) { monthOffset++; renderCalendar(); } };
+    $("historyMore").onclick = () => { historyLimit = historyLimit > 7 ? 7 : 1000; renderHistory(); };
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") { tick(); if (Date.now() - lastPull > 60000) sync(true); }
+    });
+    window.addEventListener("online", () => sync(true));
+}
 
-        let pie, trend, heroCircle;
+(function init() {
+    const local = loadLocal();
+    Object.assign(state, local, { today: todayKeyNow() });
+    reconcileHistory(state, state.today);          // perbaiki riwayat lama yang tidak cocok dengan checklist tersimpan
+    saveLocalCore();
+    bindEvents();
+    applyTheme();
+    renderAll();
+    setInterval(tick, 1000);
+    sync(true);
+})();
 
-        function renderCharts() {
-            let done = tasks.filter(t => t.done).length;
-            let pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
-
-            if (heroCircle) heroCircle.destroy();
-            heroCircle = new Chart(document.getElementById("heroCircleChart"), {
-                type: "doughnut",
-                data: {
-                    datasets: [{
-                        data: [pct, 100 - pct],
-                        backgroundColor: ["#ffffff", "rgba(255, 255, 255, 0.25)"],
-                        borderWidth: 0
-                    }]
-                },
-                options: { cutout: "82%", plugins: { tooltip: { enabled: false } }, events: [] }
-            });
-
-            const dates = Object.keys(history).sort().slice(-7);
-            const chartLabels = dates.length ? dates.map(d => d.split("-")[2] + " " + new Date(d).toLocaleDateString("id-ID", {month: 'short'})) : ["16 Apr", "23 Apr", "30 Apr", "7 Mei", "15 Mei"];
-            const chartValues = dates.length ? dates.map(d => history[d]) : [45, 35, 60, 70, pct];
-
-            if (trend) trend.destroy();
-            trend = new Chart(document.getElementById("trendChart"), {
-                type: "line",
-                data: {
-                    labels: chartLabels,
-                    datasets: [{
-                        label: "Progress %", data: chartValues, borderColor: "#8b5cf6",
-                        backgroundColor: "rgba(139, 92, 246, 0.02)", fill: true, tension: 0.3, pointBackgroundColor: "#8b5cf6", pointRadius: 4
-                    }]
-                },
-                options: {
-                    maintainAspectRatio: false, plugins: { legend: { display: false } },
-                    scales: { y: { min: 0, max: 100, grid: { color: "rgba(0,0,0,0.03)" } }, x: { grid: { display: false } } }
-                }
-            });
-        }
-
-        function renderHistory() {
-            let keys = Object.keys(history).sort().reverse().slice(0, 4);
-            if(keys.length === 0) keys = [todayKey];
-            let html = "<table class='history-table'>";
-            
-            keys.forEach(k => {
-                let currentPct = history[k] || 0;
-                let customStyle = "";
-                if (currentPct === 100) {
-                    customStyle = "background: rgba(16, 185, 129, 0.15) !important; color: #10b981 !important;";
-                } else if (currentPct >= 70) {
-                    customStyle = "background: rgba(14, 165, 233, 0.15) !important; color: #0ea5e9 !important;";
-                } else if (currentPct >= 40) {
-                    customStyle = "background: rgba(245, 158, 11, 0.15) !important; color: #f59e0b !important;";
-                } else {
-                    customStyle = "background: rgba(239, 68, 68, 0.15) !important; color: #ef4444 !important;";
-                }
-
-                let formattedKeyDate = new Date(k).toLocaleDateString("id-ID", { day: 'numeric', month: 'short' });
-                html += `
-                <tr>
-                    <td style="font-weight:500; padding: 12px 8px;">
-                        <i class="fa-regular fa-calendar-check" style="margin-right:6px; color: #3b82f6 !important;"></i> ${formattedKeyDate}
-                    </td>
-                    <td style="text-align:right; padding: 12px 8px;">
-                        <span style="${customStyle} font-weight: 700; padding: 6px 10px; border-radius: 8px; display: inline-block; text-align: center; min-width: 45px;">
-                            ${currentPct}%
-                        </span>
-                    </td>
-                </tr>`;
-            });
-            html += "</table>";
-            document.getElementById("history").innerHTML = html;
-        }
-            
-        function calcStreak() {
-            let s = 0;
-            let checkDate = new Date(Date.now() - tzoffset);
-        
-            let todayProgress = history[todayKey] || 0;
-            if (todayProgress < 100) {
-                checkDate.setDate(checkDate.getDate() - 1);
-            }
-        
-            while (true) {
-                let checkKey = checkDate.toISOString().split('T')[0];
-                let progress = history[checkKey] || 0;
-        
-                if (progress === 100) {
-                    s++;
-                    checkDate.setDate(checkDate.getDate() - 1);
-                } else {
-                    break;
-                }
-            }
-        
-            document.getElementById("streak").innerText = s + " Hari";
-            return s;
-        }
-
-        function getLevel() {
-            if (xp >= 1500) return { title: "Elite", next: 3000 };
-            if (xp >= 700) return { title: "Warrior", next: 1500 };
-            if (xp >= 300) return { title: "Builder", next: 700 };
-            if (xp >= 100) return { title: "Explorer", next: 300 };
-            return { title: "Beginner", next: 100 };
-        }
-
-        function updateStats() {
-            let streak = calcStreak();
-            let currentLvl = getLevel();
-            document.getElementById("xp").innerText = xp.toLocaleString("id-ID");
-            document.getElementById("sidebarBadge").innerText = "Level " + currentLvl.title;
-            document.getElementById("xpNeeded").innerText = `${currentLvl.next - xp} XP lagi`;
-            document.getElementById("completedTasks").innerText = `${tasks.filter(t => t.done).length} / ${tasks.length}`;
-            document.getElementById("taskMiniStatus").innerText = `${tasks.filter(t => t.done).length} habit selesai`;
-            
-            let pct = tasks.length ? Math.round(tasks.filter(t => t.done).length / tasks.length * 100) : 0;
-            
-            let ach = "-";
-            if (streak >= 90)       ach = "Mythical Immortal 🌟";
-            else if (streak >= 75)  ach = "Mythical Glory 🔥";
-            else if (streak >= 60)  ach = "Mythical Honor ✨";
-            else if (streak >= 45)  ach = "Mythic 🟣";
-            else if (streak >= 30)  ach = "Legend 🟠";
-            else if (streak >= 20)  ach = "Epic 🟢";
-            else if (streak >= 15)  ach = "Grandmaster 🔵";
-            else if (streak >= 10)  ach = "Master 🟡";
-            else if (streak >= 5)   ach = "Elite ⚪";
-            else if (streak >= 3)   ach = "Warrior 🟤";
-
-            document.getElementById("achievement").innerText = ach;
-            document.getElementById("bestStreak").innerText = `Best: ${streak} Hari`;
-            
-            document.getElementById("motivation").innerText = pct >= 80 ? "Discipline today, success tomorrow." : pct >= 50 ? "Progress bagus, selesaikan sisanya!" : "Mulai langkah kecilmu dengan selesaikan satu target.";
-        }
-
-        function buildCalendarMatrix() {
-            const matrixBox = document.getElementById("calendarMatrix");
-            matrixBox.innerHTML = "";
-            for(let i = 1; i <= 28; i++) {
-                let dayString = String(i).padStart(2, '0');
-                let checkKey = `2026-06-${dayString}`;
-                let progress = history[checkKey] || 0;
-                let stateClass = "";
-                if (progress === 100) stateClass = "active-100";
-                else if (progress >= 1) stateClass = "active-50";
-                matrixBox.innerHTML += `<div class="calendar-day ${stateClass}">${i}</div>`;
-            }
-        }
-
-        function updateClock() {
-            const now = new Date();
-            const start = new Date(now.getFullYear(), 0, 0);
-            const diff = now - start;
-            const day = Math.floor(diff / 86400000);
-            
-            document.getElementById("dayInfo").innerHTML = `<i class="fa-solid fa-calendar" style="margin-right: 4px; color: var(--hero-blue);"></i> Day ${day} / ${((now.getFullYear() % 4 === 0) ? 366 : 365)}`;
-            if(document.getElementById("dayInfoSidebar")) {
-                document.getElementById("dayInfoSidebar").innerText = `Day ${day} / ${((now.getFullYear() % 4 === 0) ? 366 : 365)}`;
-            }
-            
-            document.getElementById("weekInfo").innerHTML = `<i class="fa-solid fa-layer-group" style="margin-right: 4px; color: var(--chart-purple);"></i> Week ${Math.ceil(day / 7)}`;
-            
-            let remainingHours = 23 - now.getHours();
-            let remainingMinutes = 59 - now.getMinutes();
-            document.getElementById("timeRemaining").innerText = `⏳ ${remainingHours}j ${remainingMinutes}m lagi`;
-            
-            const h = now.getHours();
-            let greet = h < 11 ? `☀️ Selamat Pagi, ${currentUserName}!` : h < 15 ? `🌤️ Selamat Siang, ${currentUserName}!` : h < 18 ? `🌇 Selamat Sore, ${currentUserName}!` : `🌙 Selamat Malam, ${currentUserName}!`;
-            document.getElementById("greeting").innerText = greet;
-        }
-
-        function applyDashboardSettings() {
-            const isDark = localStorage.getItem("darkToggle") === "true";
-            document.getElementById("darkThemeCheckbox").checked = isDark;
-            document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-            renderCharts();
-        }
-
-        function update() {
-            save();
-            renderTasks();
-            renderAgendaAndAlerts();
-            let done = tasks.filter(t => t.done).length;
-            let pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
-            document.getElementById("bar").style.width = pct + "%";
-            document.getElementById("barPercentText").innerText = pct + "%";
-            document.getElementById("heroPercent").innerText = pct + "%";
-            renderCharts();
-            renderHistory();
-            updateStats();
-            buildCalendarMatrix();
-        }
-
-        function loadDataFromFirebase() {
-            fetch("https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json")
-                .then(res => res.json())
-                .then(data => {
-                    if (data) {
-                        if (data.history) history = data.history;
-                        if (data.xp) xp = data.xp;
-                        if (data.reminders) reminders = data.reminders;
-                        
-                        if (data.dailyTemplate && data.dailyTemplate.length > 0) {
-                            dailyTemplate = data.dailyTemplate;
-                        }
-
-                        if (data.tasks && data.tasks[todayKey]) {
-                            tasks = data.tasks[todayKey];
-                        } else {
-                            tasks = dailyTemplate.map(t => ({ name: t, done: false }));
-                        }
-                        
-                        let savedName = data.nama || localStorage.getItem("inputNama") || "Umar";
-                        applyDynamicName(savedName);
-                        update();
-                        applyDashboardSettings();
-                    }
-                }).catch(err => console.log("Firebase load error:", err));
-        }
-
-        document.getElementById("taskInput").addEventListener("keypress", e => { if (e.key === "Enter") addHabitTemplate(); });
-        setInterval(updateClock, 1000);
-
-        applyDynamicName(currentUserName);
-        updateClock();
-        loadDataFromFirebase();
     </script>
 </body>
 </html>
