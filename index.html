@@ -230,6 +230,80 @@
             .task-xp { display: none; }
             .wk-row { grid-template-columns: 90px 1fr 40px; }
         }
+
+/* ===== v2: layout widget, sidebar gelap, halaman, drag & drop ===== */
+.main-content{display:flex;flex-direction:column}
+.col-left,.col-right{display:contents}
+@media (min-width:1024px){.main-content{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero-widget,.reminder-banner,.w-full{grid-column:1/-1}
+.view{display:none}.view.active{display:block}
+:focus-visible{outline:2px solid var(--hero-blue);outline-offset:2px}
+.muted{color:var(--text-muted)}
+.hint{font-size:.76rem;color:var(--text-muted);margin:-6px 0 10px}
+.fire{color:#94a3b8;transition:color .3s}
+.fire.lit{color:#f97316;filter:drop-shadow(0 0 6px rgba(249,115,22,.6));animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.14) rotate(-4deg)}}
+/* sidebar (referensi: panel gelap) */
+.sidebar-container{background:#0b1018;color:#e5e7eb;padding:0;width:290px;max-width:86vw;border-right:1px solid #1d2433}
+.sb-profile{display:flex;align-items:center;gap:12px;padding:18px 16px;background:#161b26;border-bottom:1px solid #1d2433}
+.sb-av{position:relative}
+.sb-av .sync-dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border:2px solid #161b26}
+.sb-who h4{font-size:.98rem;color:#fff}.sb-who span{font-size:.78rem;color:#98a2b3}
+.sb-nav{display:flex;flex-direction:column;gap:4px;padding:14px 12px;flex:1;overflow:auto}
+.sb-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;color:#d0d5dd;font-weight:500;font-size:.95rem;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+.sb-item i{width:20px;text-align:center;color:#98a2b3}.sb-item .chev{margin-left:auto;width:auto;font-size:.7rem;color:#667085}
+.sb-item:hover{background:#161b26}.sb-item.active{background:#1f2533;color:#fff}.sb-item.active i{color:#fff}
+.sb-foot{padding:12px;border-top:1px solid #1d2433}
+.sb-foot .sync-line{color:#98a2b3;padding:0 12px;margin-bottom:8px}
+.sb-dark{cursor:pointer}
+.switch{position:relative;width:38px;height:22px;flex-shrink:0;margin-left:auto}
+.switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.switch span{position:absolute;inset:0;background:#344054;border-radius:999px;transition:.2s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+span{background:var(--success-green)}.switch input:checked+span::after{transform:translateX(16px)}
+/* halaman */
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.page-title{font-size:1.5rem;font-weight:800}.page-sub{color:var(--text-muted);font-size:.88rem;margin-top:2px}
+.seg{display:inline-flex;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer;color:var(--text-muted)}
+.seg button.on{background:var(--hero-blue);color:#fff}
+.pgrid{display:grid;gap:20px}
+@media (min-width:1100px){.pgrid{grid-template-columns:1fr 1fr}.pfull{grid-column:1/-1}}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.chart-box{height:210px;position:relative;margin-bottom:12px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.sec-head .card-title{margin:0}
+.act-row{padding:10px 0;border-bottom:1px solid var(--border)}
+.act-top{display:flex;justify-content:space-between;gap:10px;font-weight:600}.act-meta{font-size:.76rem;color:var(--text-muted);margin-top:3px}
+.h-row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 6px;border:0;border-bottom:1px solid var(--border);background:none;cursor:pointer;text-align:left;color:inherit}
+.h-date{flex:1;font-weight:600}.h-meta{font-size:.78rem;color:var(--text-muted)}
+.h-detail{padding:10px 14px;background:var(--bg-main);border-radius:10px;margin:6px 0 10px}
+.h-line{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:.9rem}.h-line .nm{flex:1}
+.h-line.no{color:var(--text-muted)}.h-total{border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-weight:700;display:flex;justify-content:space-between}
+.h-card{padding:12px 0;border-bottom:1px solid var(--border)}.h-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+/* tampilan */
+.wset-list{display:flex;flex-direction:column;gap:8px}
+.wset-row{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bg-main);border:1px solid var(--border);border-radius:12px}
+.wset-row .grip{color:var(--text-muted)}.wname{flex:1;font-weight:600}
+.wtoggle{display:inline-flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font-weight:600;font-size:.9rem}
+.wbox{width:22px;height:22px;border-radius:6px;border:2px solid var(--text-muted);opacity:.7;display:grid;place-items:center;color:transparent;font-size:.7rem;transition:.15s}
+.wtoggle[aria-checked="true"] .wbox{background:var(--success-green);border-color:var(--success-green);color:#fff;opacity:1}
+.empty-dash{text-align:center;padding:40px 10px;color:var(--text-muted)}
+/* drag & drop */
+.sortable{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sortable.pressing{transform:scale(.985);transition:transform .15s}
+.sortable.lifted{position:relative;z-index:30;box-shadow:0 12px 28px rgba(0,0,0,.28);outline:2px solid var(--hero-blue);cursor:grabbing;transition:box-shadow .15s}
+.sorting .sortable:not(.lifted){transition:transform .2s ease}
+.icon-edit{width:34px;height:34px;border:none;background:rgba(37,99,235,.12);border-radius:50%;display:flex;justify-content:center;align-items:center;cursor:pointer;flex-shrink:0}
+.icon-edit i{color:var(--hero-blue)}.icon-edit:hover{background:var(--hero-blue)}.icon-edit:hover i{color:#fff}
+.habit-form{flex-wrap:wrap}.habit-form #taskInput{flex:1 1 100%}.xp-input{flex:0 0 96px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1100;padding:16px}
+.modal-overlay.active{display:flex}
+.modal{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:8px}
+.modal label{font-size:.8rem;font-weight:600;color:var(--text-muted)}.modal small{font-size:.74rem;color:var(--text-muted)}
+.form-err{color:var(--target-red);font-size:.8rem;min-height:1em}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+@media (max-width:767px){.task-right{gap:6px}.icon-del,.icon-edit{width:30px;height:30px}.page-title{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){.fire.lit{animation:none}}
     </style>
 </head>
 <body>
@@ -255,35 +329,33 @@
     </div>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    <div class="sidebar-container" id="sidebarContainer">
-        <div class="sidebar-profile">
-            <div class="avatar" id="profileAvatar">U</div>
-            <div>
-                <h4 id="profileName" title="Klik untuk mengganti nama">Umar</h4>
-                <span style="font-size: .8rem; color: var(--text-muted);" id="dayInfoSidebar">Day 0 / 365</span>
-            </div>
+    <aside class="sidebar-container" id="sidebarContainer" inert>
+        <div class="sb-profile">
+            <div class="sb-av"><div class="avatar" id="profileAvatar">U</div><span class="sync-dot" id="syncDot2"></span></div>
+            <div class="sb-who"><h4 id="profileName" title="Klik untuk mengganti nama">Umar</h4><span id="sidebarBadge">Level -</span></div>
         </div>
-        <nav style="display: flex; flex-direction: column; flex: 1;">
-            <a href="#" class="sidebar-menu-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
-            <div class="sidebar-menu-item"><i class="fa-solid fa-trophy"></i> Rank<span class="badge-sidebar" id="sidebarBadge">Level -</span></div>
-
-            <div class="sync-line"><span class="sync-dot" id="syncDot2"></span><span id="syncText">Memeriksa koneksi…</span></div>
-            <div class="dark-toggle-container">
-                <span style="font-weight: 500; font-size: .9rem;"><i class="fa-solid fa-moon"></i> Dark Mode</span>
-                <input type="checkbox" id="darkThemeCheckbox" style="width: 35px; height: 18px; cursor: pointer;">
-            </div>
+        <nav class="sb-nav">
+            <button class="sb-item active" data-nav="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard <i class="fa-solid fa-chevron-right chev"></i></button>
+            <button class="sb-item" data-nav="performance"><i class="fa-solid fa-chart-line"></i> Performance <i class="fa-solid fa-chevron-right chev"></i></button>
+            <button class="sb-item" data-nav="history"><i class="fa-solid fa-clock-rotate-left"></i> History <i class="fa-solid fa-chevron-right chev"></i></button>
+            <button class="sb-item" data-nav="tampilan"><i class="fa-solid fa-sliders"></i> Tampilan <i class="fa-solid fa-chevron-right chev"></i></button>
         </nav>
-    </div>
+        <div class="sb-foot">
+            <div class="sync-line"><span id="syncText">Memeriksa koneksi…</span></div>
+            <label class="sb-item sb-dark"><i class="fa-solid fa-moon"></i> Dark Mode <span class="switch"><input type="checkbox" id="darkThemeCheckbox"><span></span></span></label>
+        </div>
+    </aside>
 
-    <div class="dashboard-container">
+    <div class="dashboard-container view active" id="view-dashboard">
         <div class="main-content">
 
+            <div class="empty-dash" id="emptyDash" hidden style="grid-column:1/-1">Semua widget disembunyikan. Aktifkan lagi lewat menu <b>Tampilan</b>.</div>
             <div class="reminder-banner" id="todayReminderBanner">
                 <h4><i class="fa-solid fa-thumbtack"></i> 📌 Pengingat Penting Hari Ini:</h4>
                 <ul id="todayReminderList" style="padding-left: 20px; font-size: .9rem; font-weight: 500;"></ul>
             </div>
 
-            <div class="card hero-widget">
+            <div class="card hero-widget" data-w="hero">
                 <div class="hero-text">
                     <h1 id="heroPercent">0%</h1>
                     <p style="font-size: .9rem; opacity: .9;" id="today">--</p>
@@ -296,19 +368,21 @@
             </div>
 
             <div class="col-left">
-                <div class="card" id="widget-progress">
+                <div class="card" id="widget-progress" data-w="habits">
                     <div class="card-title" style="color: var(--success-green);"><i class="fa-solid fa-circle-check"></i> ✅ Daily Habit Tracker</div>
                     <div class="progress-track"><div id="bar"></div></div>
+                    <div class="hint">Tahan lalu geser aktivitas untuk mengubah urutan.</div>
                     <div id="tasks" class="flex-col"></div>
 
                     <button class="btn btn-add-trigger" id="btnToggleHabit"><i class="fa-solid fa-plus"></i> Tambah Habit Harian</button>
-                    <div class="input-group" id="inputWrapperHabit" style="display: none;">
+                    <div class="input-group habit-form" id="inputWrapperHabit" style="display: none;">
                         <input type="text" class="input-control" id="taskInput" placeholder="Nama kebiasaan baru..." maxlength="80">
+                        <input type="number" class="input-control xp-input" id="taskXp" value="10" min="1" max="1000" inputmode="numeric" aria-label="XP aktivitas" title="XP jika selesai">
                         <button class="btn btn-success" id="btnSaveHabit">Simpan</button>
                     </div>
                 </div>
 
-                <div class="card" id="widget-weekly">
+                <div class="card" id="widget-weekly" data-w="weekly">
                     <div class="wk-head">
                         <div class="wk-title">
                             <svg viewBox="0 0 26 26" aria-hidden="true">
@@ -335,7 +409,7 @@
                     <div class="wk-rows" id="wkRows"></div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-w="agenda">
                     <div class="card-title" style="color: var(--target-red);"><i class="fa-solid fa-calendar-days"></i> 📌 Agenda & Pengingat Tanggal</div>
                     <div id="agendaContainer" class="flex-col"></div>
 
@@ -351,11 +425,11 @@
             </div>
 
             <div class="col-right">
-                <div class="card" id="widget-statistik">
+                <div class="card" id="widget-statistik" data-w="stats">
                     <div class="card-title"><i class="fa-solid fa-chart-simple"></i> Statistik & Progress</div>
                     <div class="stat-grid">
                         <div class="stat-box">
-                            <div class="stat-label"><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Current Streak</div>
+                            <div class="stat-label"><i class="fa-solid fa-fire fire" id="fireIcon"></i> Current Streak</div>
                             <div class="stat-val" id="streak">0 Hari</div>
                             <div class="stat-sub" id="bestStreak">Best: 0 Hari</div>
                         </div>
@@ -376,7 +450,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-w="calendar">
                     <div class="cal-head">
                         <div class="card-title"><i class="fa-solid fa-calendar-days"></i> <span id="calTitle">Matrix</span></div>
                         <div class="mini-nav">
@@ -391,12 +465,12 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-w="trend">
                     <div class="card-title" style="color: var(--chart-purple);"><i class="fa-solid fa-chart-line"></i> Trend Grafik 7 Hari</div>
                     <div style="height: 160px; position: relative;"><canvas id="trendChart"></canvas></div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-w="history">
                     <div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Progres Harian</div>
                     <div id="history"></div>
                     <button class="link-btn" id="historyMore" style="display:none;"></button>
@@ -405,6 +479,48 @@
 
         </div>
     </div>
+
+    <div class="dashboard-container view" id="view-performance">
+        <div class="page-head"><div><h1 class="page-title">Performance</h1><p class="page-sub">Dianalisis dari riwayat yang benar-benar tersimpan. Filter berlaku untuk Ringkasan, Harian, dan Aktivitas.</p></div>
+            <div class="seg" id="perfRange"><button data-r="7">7 Hari</button><button data-r="30">30 Hari</button><button data-r="all">Seluruh riwayat</button></div></div>
+        <div class="pgrid">
+            <div class="card pfull"><div class="card-title"><i class="fa-solid fa-gauge-high"></i> Overall Performance</div><div class="kpi-grid" id="perfOverall"></div></div>
+            <div class="card pfull"><div class="card-title" style="color:var(--chart-purple)"><i class="fa-solid fa-chart-column"></i> Daily Performance</div>
+                <div class="chart-box"><canvas id="perfDailyChart"></canvas></div><div class="kpi-grid" id="perfDaily"></div></div>
+            <div class="card"><div class="card-title" style="color:var(--brand-color)"><i class="fa-solid fa-calendar-week"></i> Weekly Performance <small class="muted">8 minggu terakhir</small></div>
+                <div class="kpi-grid" id="perfWeekly"></div><div class="chart-box"><canvas id="perfWeeklyChart"></canvas></div></div>
+            <div class="card"><div class="sec-head"><div class="card-title" style="color:var(--calendar-teal)"><i class="fa-solid fa-calendar-days"></i> <span id="pmTitle">Monthly Performance</span></div>
+                <div class="mini-nav"><button id="pmPrev" aria-label="Bulan sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><button id="pmNext" aria-label="Bulan berikutnya"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+                <div class="kpi-grid" id="perfMonthly"></div><div class="chart-box"><canvas id="perfMonthlyChart"></canvas></div>
+                <div class="matrix-grid" id="perfCal"></div></div>
+            <div class="card pfull"><div class="card-title"><i class="fa-solid fa-list-check"></i> Activity Performance</div><div class="kpi-grid" id="perfActTop"></div><div id="perfActList"></div></div>
+        </div>
+    </div>
+
+    <div class="dashboard-container view" id="view-history">
+        <div class="page-head"><div><h1 class="page-title">History</h1><p class="page-sub">Catatan lama tersimpan sebagai snapshot dan tidak berubah saat nama, urutan, atau XP aktivitas diubah.</p></div></div>
+        <div class="filters">
+            <div class="seg" id="histTabs"><button data-t="daily">Harian</button><button data-t="weekly">Mingguan</button><button data-t="monthly">Bulanan</button></div>
+            <div class="seg" id="histRange"><button data-r="7">7 Hari</button><button data-r="30">30 Hari</button><button data-r="90">90 Hari</button><button data-r="all">Semua</button></div>
+            <input type="date" class="input-control" id="histDate" style="flex:0 0 auto;width:auto" aria-label="Cari tanggal"><button class="btn" id="histClear" style="background:var(--bg-card);border:1px solid var(--border)">Reset</button>
+        </div>
+        <div class="card" id="histBody"></div>
+    </div>
+
+    <div class="dashboard-container view" id="view-tampilan">
+        <div class="page-head"><div><h1 class="page-title">Tampilan</h1><p class="page-sub">Pilih widget yang tampil di Dashboard. Menyembunyikan widget tidak menghapus datanya.</p></div>
+            <button class="btn" id="btnResetWidgets" style="background:var(--bg-card);border:1px solid var(--border)">Kembalikan default</button></div>
+        <div class="card"><div class="hint" style="margin-top:0">Tahan lalu geser baris untuk mengubah urutan widget.</div><div class="wset-list" id="widgetSettings"></div></div>
+    </div>
+
+    <div class="modal-overlay" id="editModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+        <h3 id="editTitle">Edit aktivitas</h3>
+        <label for="editName">Nama aktivitas</label><input class="input-control" id="editName" maxlength="80">
+        <label for="editXp">XP jika selesai</label><input type="number" class="input-control" id="editXp" min="1" max="1000" inputmode="numeric">
+        <small>Perubahan XP berlaku untuk penyelesaian berikutnya. XP dan riwayat lama tidak berubah.</small>
+        <div class="form-err" id="editErr"></div>
+        <div class="modal-actions"><button class="btn" id="editCancel" style="background:var(--bg-main)">Batal</button><button class="btn btn-primary" id="editSave">Simpan</button></div>
+    </div></div>
 
     <script id="core">
 /* =====================================================================
@@ -470,7 +586,7 @@ function tierOf(p) { return p >= 100 ? "t100" : p >= 70 ? "t70" : p >= 40 ? "t40
 
 /* ---------- streak (dari riwayat, berbasis hari kalender berurutan) ---------- */
 function computeStreaks(history, todayKey) {
-    const full = Object.keys(history).filter(k => parseKey(k) && history[k] >= 100).sort();
+    const full = Object.keys(history).filter(k => parseKey(k) && history[k] >= STREAK_MIN).sort();
     let best = 0, run = 0, prev = null;
     for (const k of full) {
         run = (prev !== null && keyToDayNum(k) === keyToDayNum(prev) + 1) ? run + 1 : 1;
@@ -478,8 +594,8 @@ function computeStreaks(history, todayKey) {
         prev = k;
     }
     let cur = 0;
-    let k = history[todayKey] >= 100 ? todayKey : addDays(todayKey, -1);   // hari ini belum selesai ≠ streak putus
-    while (history[k] >= 100) { cur++; k = addDays(k, -1); }
+    let k = history[todayKey] >= STREAK_MIN ? todayKey : addDays(todayKey, -1);   // hari ini belum selesai ≠ streak putus
+    while (history[k] >= STREAK_MIN) { cur++; k = addDays(k, -1); }
     return { current: cur, best: Math.max(best, cur) };
 }
 
@@ -502,8 +618,10 @@ function toArr(v) {
     return [];
 }
 function normTasks(v) {
-    return toArr(v).map(t => typeof t === "string" ? { name: t, done: false }
-        : (t && typeof t.name === "string") ? { name: t.name, done: !!t.done } : null).filter(Boolean);
+    const seen = new Set();
+    return toArr(v).map(t => typeof t === "string" ? { id: legacyId(t), name: t, xp: DEFAULT_XP, done: false }
+        : (t && typeof t.name === "string") ? { id: typeof t.id === "string" && t.id ? t.id : legacyId(t.name), name: t.name, xp: normXp(t.xp), done: !!t.done } : null)
+        .filter(t => t && !seen.has(t.id) && seen.add(t.id));
 }
 function normHistory(h) {
     const out = {};
@@ -525,6 +643,33 @@ function normTs(t) {
     if (t && typeof t === "object") for (const k of Object.keys(t)) if (Number.isFinite(+t[k]) && +t[k] > 0) out[k] = +t[k];
     return out;
 }
+/* ---------- v2: habit ber-ID + XP, widget, ledger XP ---------- */
+const STREAK_MIN = 60, AGENDA_XP = 20, DEFAULT_XP = 10;      // api streak menyala mulai 60%
+const WIDGETS = [["hero","Hero Progress Widget"],["habits","Daily Habit Tracker"],["stats","Statistik & Progress"],["weekly","Weekly Score"],
+    ["calendar","Kalender Matrix"],["agenda","Agenda & Pengingat"],["trend","Trend Grafik 7 Hari"],["history","Riwayat Progres Harian"]];
+const legacyId = n => { let h = 5381; for (const c of String(n).trim().toLowerCase()) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return "n" + (h >>> 0).toString(36); };
+const newId = () => "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const normXp = v => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 1 && n <= 1000 ? n : DEFAULT_XP; };
+function normHabits(v) {
+    const seen = new Set();
+    return toArr(v).map(h => typeof h === "string" ? (h.trim() ? { id: legacyId(h), name: h.trim(), xp: DEFAULT_XP } : null)
+        : (h && typeof h.name === "string" && h.name.trim()) ? { id: typeof h.id === "string" && h.id ? h.id : legacyId(h.name), name: h.name.trim().slice(0, 80), xp: normXp(h.xp) } : null)
+        .filter(h => h && !seen.has(h.id) && seen.add(h.id));
+}
+function normWidgets(v) {
+    const seen = new Set(), out = [];
+    toArr(v).forEach(w => { if (w && WIDGETS.some(x => x[0] === w.key) && !seen.has(w.key)) { seen.add(w.key); out.push({ key: w.key, on: w.on !== false }); } });
+    WIDGETS.forEach(([k]) => { if (!seen.has(k)) out.push({ key: k, on: true }); });
+    return out;
+}
+const dayXp = t => t.reduce((a, x) => a + (x.done ? x.xp : 0), 0);
+function totalXp(st) {                       // XP = dasar lama + penjumlahan snapshot harian (idempoten, tidak bisa ganda)
+    let a = st.xpBase || 0;
+    for (const d in st.tasksByDate) a += dayXp(st.tasksByDate[d]);
+    for (const r of st.reminders || []) if (r.completed) a += AGENDA_XP;
+    return Math.max(0, a);
+}
+
 function normalizeRemote(data) {
     data = (data && typeof data === "object") ? data : {};
     const ts = normTs(data.ts);
@@ -542,6 +687,9 @@ function normalizeRemote(data) {
     const xpN = Number(data.xp);
     return {
         template, tasksByDate, history: normHistory(data.history), reminders,
+        habits: data.habits != null ? normHabits(data.habits) : (ts.habits ? [] : null),
+        xpBase: data.xpBase != null && Number.isFinite(+data.xpBase) ? Math.round(+data.xpBase) : null,
+        widgets: data.widgets != null ? normWidgets(data.widgets) : null,
         xp: data.xp != null && Number.isFinite(xpN) ? Math.max(0, Math.round(xpN)) : null,
         name: typeof data.nama === "string" && data.nama.trim() ? data.nama.trim().slice(0, 30) : null,
         ts
@@ -561,7 +709,7 @@ function reconcileHistory(st, today) {
 }
 function mergeStates(L, R, today) {
     const out = { ts: {} };
-    for (const s of ["template", "reminders", "name", "xp"]) {
+    for (const s of ["template", "habits", "reminders", "name", "xp", "xpBase", "widgets"]) {
         const lt = L.ts[s] || 0, rt = R.ts[s] || 0, lv = L[s], rv = R[s];
         let v;
         if (rv == null) v = lv;
@@ -592,16 +740,17 @@ function mergeStates(L, R, today) {
 }
 
 /* ---------- penanda perubahan yang perlu dikirim ke Firebase ---------- */
-function newDirty() { return { template: false, reminders: false, xp: false, name: false, tasks: new Set(), history: new Set() }; }
+function newDirty() { return { template: false, habits: false, reminders: false, xp: false, xpBase: false, widgets: false, name: false, tasks: new Set(), history: new Set() }; }
+const DIRTY_KEYS = ["template", "habits", "reminders", "xp", "xpBase", "widgets", "name"];
 function mergeDirty(a, b) {
-    for (const s of ["template", "reminders", "xp", "name"]) a[s] = a[s] || b[s];
+    for (const s of DIRTY_KEYS) a[s] = a[s] || b[s];
     b.tasks.forEach(x => a.tasks.add(x)); b.history.forEach(x => a.history.add(x));
     return a;
 }
-function isDirtyEmpty(d) { return !d.template && !d.reminders && !d.xp && !d.name && !d.tasks.size && !d.history.size; }
+function isDirtyEmpty(d) { return !DIRTY_KEYS.some(s => d[s]) && !d.tasks.size && !d.history.size; }
 function computeDirty(st, remote) {
     const d = newDirty();
-    for (const s of ["template", "reminders", "xp", "name"]) {
+    for (const s of DIRTY_KEYS) {
         if (st[s] != null && JSON.stringify(st[s]) !== JSON.stringify(remote[s])) d[s] = true;
     }
     for (const k of Object.keys(st.tasksByDate)) {
@@ -616,6 +765,9 @@ function buildPayload(st, d) {
     if (d.template && st.template) { p.dailyTemplate = st.template; p["ts/template"] = st.ts.template || Date.now(); }
     if (d.reminders && st.reminders) { p.reminders = st.reminders; p["ts/reminders"] = st.ts.reminders || Date.now(); }
     if (d.xp && st.xp != null) { p.xp = st.xp; p["ts/xp"] = st.ts.xp || Date.now(); }
+    if (d.habits && st.habits) { p.habits = st.habits; p["ts/habits"] = st.ts.habits || Date.now(); }
+    if (d.xpBase && st.xpBase != null) { p.xpBase = st.xpBase; p["ts/xpBase"] = st.ts.xpBase || Date.now(); }
+    if (d.widgets && st.widgets) { p.widgets = st.widgets; p["ts/widgets"] = st.ts.widgets || Date.now(); }
     if (d.name && st.name) { p.nama = st.name; p["ts/name"] = st.ts.name || Date.now(); }
     d.tasks.forEach(k => { if (st.tasksByDate[k]) { p["tasks/" + k] = st.tasksByDate[k]; if (st.ts["t_" + k]) p["ts/t_" + k] = st.ts["t_" + k]; } });
     d.history.forEach(k => { if (st.history[k] !== undefined) p["history/" + k] = st.history[k]; });
@@ -652,7 +804,7 @@ function rankTier(streak) {
    ===================================================================== */
 const FB_URL = "https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json";
 const LS = { template: "dailyTemplate_tracker", reminders: "reminders_tracker", history: "history_tracker",
-             xp: "xp_tracker", name: "inputNama", dark: "darkToggle", ts: "tracker_ts", tasks: "tasks_" };
+             xp: "xp_tracker", habits: "habits_tracker", xpBase: "xpbase_tracker", widgets: "widgets_tracker", name: "inputNama", dark: "darkToggle", ts: "tracker_ts", tasks: "tasks_" };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -662,18 +814,19 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch
 const jparse = (s, fb) => { try { return s == null ? fb : JSON.parse(s); } catch (e) { return fb; } };
 
 /* ===================== STATE ===================== */
-const state = { today: todayKeyNow(), template: null, tasksByDate: {}, history: {}, reminders: null, xp: null, name: null, ts: {} };
+const state = { today: todayKeyNow(), habits: null, xpBase: null, widgets: null, template: null, tasksByDate: {}, history: {}, reminders: null, xp: null, name: null, ts: {} };
 let dirty = newDirty();
 let weekOffset = 0, monthOffset = 0, historyLimit = 7;
 
-const getTemplate = () => state.template || DEFAULT_HABITS;
-const getTasks = () => state.tasksByDate[state.today] || getTemplate().map(n => ({ name: n, done: false }));
+const getHabits = () => state.habits || normHabits(state.template || DEFAULT_HABITS);
+const getTasks = () => state.tasksByDate[state.today] || getHabits().map(h => ({ id: h.id, name: h.name, xp: h.xp, done: false }));
 function mutableTasks() {                               // tanggal hari ini baru "tersimpan" saat pertama kali diubah
-    if (!state.tasksByDate[state.today]) state.tasksByDate[state.today] = getTemplate().map(n => ({ name: n, done: false }));
+    if (!state.tasksByDate[state.today]) state.tasksByDate[state.today] = getTasks();
     return state.tasksByDate[state.today];
 }
 const getReminders = () => state.reminders || [];
-const getXp = () => state.xp || 0;
+const getXp = () => state.xpBase == null ? (state.xp || 0) : totalXp(state);
+const widgetOn = k => (getWidgets().find(w => w.key === k) || {}).on !== false;
 const getName = () => state.name || "Umar";
 
 function touch(sec) { state.ts[sec] = Date.now(); dirty[sec] = true; }
@@ -711,6 +864,9 @@ function loadLocal() {
         template: tpl, tasksByDate, history: normHistory(jparse(lsGet(LS.history), {})),
         reminders: Array.isArray(remRaw) ? normReminders(remRaw) : null,
         xp: xpRaw != null && Number.isFinite(+xpRaw) ? Math.max(0, Math.round(+xpRaw)) : null,
+        habits: (h => Array.isArray(h) ? normHabits(h) : null)(jparse(lsGet(LS.habits), null)),
+        xpBase: lsGet(LS.xpBase) != null && Number.isFinite(+lsGet(LS.xpBase)) ? Math.round(+lsGet(LS.xpBase)) : null,
+        widgets: (w => Array.isArray(w) ? normWidgets(w) : null)(jparse(lsGet(LS.widgets), null)),
         name: nm && nm.trim() ? nm.trim().slice(0, 30) : null, ts
     };
 }
@@ -719,6 +875,9 @@ function saveLocalCore() {
     if (state.reminders) lsSet(LS.reminders, JSON.stringify(state.reminders));
     lsSet(LS.history, JSON.stringify(state.history));
     if (state.xp != null) lsSet(LS.xp, String(state.xp));
+    if (state.habits) lsSet(LS.habits, JSON.stringify(state.habits));
+    if (state.xpBase != null) lsSet(LS.xpBase, String(state.xpBase));
+    if (state.widgets) lsSet(LS.widgets, JSON.stringify(state.widgets));
     if (state.name) lsSet(LS.name, state.name);
     lsSet(LS.ts, JSON.stringify(state.ts));
 }
@@ -758,7 +917,7 @@ async function sync(pull) {
         if (pull || !remoteReady) {
             const remote = normalizeRemote(await fb());
             const merged = mergeStates(state, remote, state.today);
-            Object.assign(state, merged);
+            Object.assign(state, merged); migrateXp(); syncXpMirror();
             saveLocalAll();
             mergeDirty(dirty, computeDirty(state, remote));
             remoteReady = true; lastPull = Date.now();
@@ -783,37 +942,62 @@ function schedulePush() {
 /* ===================== AKSI PENGGUNA ===================== */
 function commit() {
     syncTodayHistory();
+    syncXpMirror();
     saveLocalCore();
     saveLocalTasks([state.today]);
     renderAll();
     schedulePush();
 }
-function toggleTask(i) {
-    const tasks = mutableTasks();
-    if (!tasks[i]) return;
-    tasks[i].done = !tasks[i].done;
-    state.xp = Math.max(0, getXp() + (tasks[i].done ? 10 : -10));
-    touch("xp"); touchTasks(); commit();
+function migrateXp() {                                  // XP lama dipertahankan sebagai "dasar"; XP baru dihitung dari snapshot
+    if (state.xpBase != null) return;
+    state.xpBase = (state.xp != null ? state.xp : 0) - totalXp({ ...state, xpBase: 0 });
+    touch("xpBase");
 }
-function delTask(i) {
-    const tasks = mutableTasks();
-    if (!tasks[i]) return;
-    if (!confirm("Hapus kebiasaan ini dari daftar harian dan template?")) return;
-    const name = tasks[i].name;
-    tasks.splice(i, 1);
-    state.template = getTemplate().filter(t => t !== name);
-    touch("template"); touchTasks(); commit();
+function syncXpMirror() { if (state.xpBase == null) return; const t = totalXp(state); if (t !== state.xp) { state.xp = t; touch("xp"); } }
+function legacyXp(d) { if (state.xpBase == null) { state.xp = Math.max(0, getXp() + d); touch("xp"); } }
+function saveHabits(list) { state.habits = list; state.template = list.map(h => h.name); touch("habits"); touch("template"); }
+function applyHabitsToToday() {                         // hanya hari ini; snapshot hari lalu tidak disentuh
+    const cur = state.tasksByDate[state.today]; if (!cur) return;
+    const hs = getHabits(), by = new Map(cur.map(t => [t.id, t]));
+    cur.forEach(t => { if (t.done && state.xpBase != null && !hs.some(h => h.id === t.id)) { state.xpBase += t.xp; touch("xpBase"); } });
+    state.tasksByDate[state.today] = hs.map(h => { const t = by.get(h.id); return { id: h.id, name: h.name, xp: t && t.done ? t.xp : h.xp, done: !!(t && t.done) }; });
+    touchTasks();
 }
+function toggleTask(id) {
+    const t = mutableTasks().find(x => x.id === id);
+    if (!t) return;
+    t.done = !t.done;
+    legacyXp(t.done ? t.xp : -t.xp);
+    touchTasks(); commit();
+}
+function delTask(id) {
+    if (!getHabits().some(h => h.id === id) || !confirm("Hapus aktivitas ini dari daftar? Riwayat lama tetap tersimpan.")) return;
+    saveHabits(getHabits().filter(h => h.id !== id)); applyHabitsToToday(); commit();
+}
+function readXp(v) { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= 1000 ? n : null; }
 function addHabit() {
-    const input = $("taskInput"), v = input.value.trim();
+    const input = $("taskInput"), v = input.value.trim(), xp = readXp($("taskXp").value);
     if (!v) return;
-    if (getTemplate().some(t => t.toLowerCase() === v.toLowerCase())) { alert("Habit dengan nama itu sudah ada."); return; }
-    const hadToday = !!state.tasksByDate[state.today];
-    state.template = [...getTemplate(), v];
-    touch("template");
-    if (hadToday) { state.tasksByDate[state.today].push({ name: v, done: false }); touchTasks(); }
-    input.value = ""; $("inputWrapperHabit").style.display = "none";
+    if (xp === null) { alert("XP harus bilangan bulat 1–1000."); return; }
+    if (getHabits().some(h => h.name.toLowerCase() === v.toLowerCase())) { alert("Habit dengan nama itu sudah ada."); return; }
+    saveHabits([...getHabits(), { id: newId(), name: v, xp }]); applyHabitsToToday();
+    input.value = ""; $("taskXp").value = 10; $("inputWrapperHabit").style.display = "none";
     commit();
+}
+let editId = null;
+function openEdit(id) { const h = getHabits().find(x => x.id === id); if (!h) return; editId = id; $("editName").value = h.name; $("editXp").value = h.xp; $("editErr").textContent = ""; $("editModal").classList.add("active"); $("editName").focus(); }
+function closeModal() { $("editModal").classList.remove("active"); editId = null; }
+function saveEdit() {
+    const name = $("editName").value.trim(), xp = readXp($("editXp").value);
+    if (!name) { $("editErr").textContent = "Nama tidak boleh kosong."; return; }
+    if (xp === null) { $("editErr").textContent = "XP harus bilangan bulat 1–1000."; return; }
+    if (getHabits().some(h => h.id !== editId && h.name.toLowerCase() === name.toLowerCase())) { $("editErr").textContent = "Nama itu sudah dipakai."; return; }
+    saveHabits(getHabits().map(h => h.id === editId ? { ...h, name, xp } : h)); applyHabitsToToday(); closeModal(); commit();
+}
+function reorderHabits(ids) {
+    const hs = getHabits(), by = new Map(hs.map(h => [h.id, h]));
+    const next = ids.map(i => by.get(i)).filter(Boolean); hs.forEach(h => { if (!next.includes(h)) next.push(h); });
+    saveHabits(next); applyHabitsToToday(); commit();
 }
 function addAgenda() {
     const title = $("agendaInputTitle").value.trim(), date = $("agendaInputDate").value;
@@ -827,11 +1011,13 @@ function toggleAgenda(id) {
     const r = getReminders().find(x => x.id === id);
     if (!r) return;
     r.completed = !r.completed;
-    state.xp = Math.max(0, getXp() + (r.completed ? 20 : -20));
-    touch("reminders"); touch("xp"); commit();
+    legacyXp(r.completed ? AGENDA_XP : -AGENDA_XP);
+    touch("reminders"); commit();
 }
 function delAgenda(id) {
     if (!confirm("Hapus agenda ini?")) return;
+    const r = getReminders().find(x => x.id === id);
+    if (r && r.completed && state.xpBase != null) { state.xpBase += AGENDA_XP; touch("xpBase"); }   // XP yang sudah diperoleh tetap
     state.reminders = getReminders().filter(r => r.id !== id);
     touch("reminders"); commit();
 }
@@ -870,11 +1056,12 @@ function renderClock() {
 function renderTasks() {
     const tasks = getTasks(), box = $("tasks");
     if (!tasks.length) { box.innerHTML = `<div class="empty-note">Belum ada habit. Tambahkan yang pertama!</div>`; return; }
-    box.innerHTML = tasks.map((t, i) => `
-        <div class="task-item ${t.done ? "done" : ""}">
-            <label class="task-left"><input type="checkbox" data-toggle="${i}" ${t.done ? "checked" : ""}><span class="task-text">${esc(t.name)}</span></label>
-            <div class="task-right"><span class="task-xp">+10 XP</span>
-                <button class="icon-del" data-del="${i}" aria-label="Hapus habit"><i class="fa-solid fa-trash"></i></button></div>
+    box.innerHTML = tasks.map(t => `
+        <div class="task-item sortable ${t.done ? "done" : ""}" data-sid="${esc(t.id)}">
+            <label class="task-left"><input type="checkbox" data-toggle="${esc(t.id)}" ${t.done ? "checked" : ""}><span class="task-text">${esc(t.name)}</span></label>
+            <div class="task-right"><span class="task-xp">+${t.xp} XP</span>
+                <button class="icon-edit" data-edit="${esc(t.id)}" aria-label="Edit habit"><i class="fa-solid fa-pen"></i></button>
+                <button class="icon-del" data-del="${esc(t.id)}" aria-label="Hapus habit"><i class="fa-solid fa-trash"></i></button></div>
         </div>`).join("");
 }
 
@@ -896,7 +1083,7 @@ function renderAgenda() {
         </div>`;
     }).join("") : `<div class="empty-note">Belum ada agenda.</div>`;
     list.innerHTML = todayAlerts;
-    $("todayReminderBanner").style.display = todayAlerts ? "flex" : "none";
+    $("todayReminderBanner").style.display = todayAlerts && widgetOn("agenda") ? "flex" : "none";
 }
 
 function chartTheme() {
@@ -925,8 +1112,9 @@ function renderStats() {
     const st = computeStreaks(state.history, state.today);
     const xp = getXp(), lvl = getLevel(xp);
     setText("streak", st.current + " Hari");
-    setText("bestStreak", `Best: ${st.best} Hari`);
+    setText("bestStreak", `Best: ${st.best} Hari • api nyala ≥${STREAK_MIN}%`);
     setText("achievement", rankTier(st.current));
+    $("fireIcon").classList.toggle("lit", pctOf(getTasks()) >= STREAK_MIN);
     setText("xp", xp.toLocaleString("id-ID"));
     setText("xpNeeded", lvl.next ? `${lvl.next - xp} XP lagi` : "Level maksimum");
     setText("sidebarBadge", "Level " + lvl.title);
@@ -1021,7 +1209,9 @@ function renderHistory() {
     more.textContent = historyLimit > 7 ? "Tampilkan lebih sedikit" : `Tampilkan lebih banyak (${keys.length} hari)`;
 }
 
+let pendingRender = false;
 function renderAll() {
+    if (sorting) { pendingRender = true; return; }
     $("profileName").textContent = getName();
     const ini = getName().charAt(0).toUpperCase();
     setText("profileAvatar", ini); setText("topbarAvatar", ini);
@@ -1034,6 +1224,8 @@ function renderAll() {
     renderCalendar();
     renderTrend();
     renderHistory();
+    applyWidgets();
+    renderView();
 }
 
 /* ===================== PERGANTIAN HARI & TEMA ===================== */
@@ -1051,8 +1243,242 @@ function applyTheme() {
     $("darkThemeCheckbox").checked = dark;
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     if (window.Chart && trendChart) renderTrend();
+    renderView();
 }
-function toggleSidebar() { $("sidebarContainer").classList.toggle("active"); $("sidebarOverlay").classList.toggle("active"); }
+function toggleSidebar(force) {
+    const open = typeof force === "boolean" ? force : !$("sidebarContainer").classList.contains("active");
+    $("sidebarContainer").classList.toggle("active", open); $("sidebarOverlay").classList.toggle("active", open); $("sidebarContainer").inert = !open;
+}
+
+/* ===================== DRAG & DROP (long press di sentuh, tarik di mouse) ===================== */
+let sorting = false, noClickUntil = 0;
+document.addEventListener("touchmove", e => { if (sorting) e.preventDefault(); }, { passive: false });
+function makeSortable(box, onDrop) {
+    let S = null, tm = null;
+    const clear = () => { box.querySelectorAll(".sortable").forEach(i => { i.style.transform = ""; i.classList.remove("lifted", "pressing"); }); box.classList.remove("sorting"); };
+    function end() {
+        clearTimeout(tm); if (S && S.loop) cancelAnimationFrame(S.loop);
+        removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", cancel);
+        sorting = false; const s = S; S = null; return s;
+    }
+    function lift() {
+        if (!S || S.on) return;
+        S.on = true; sorting = true; S.items = [...box.querySelectorAll(".sortable")];
+        S.rects = S.items.map(i => { const r = i.getBoundingClientRect(); return { t: r.top + scrollY, h: r.height }; });
+        S.gap = S.rects.length > 1 ? Math.max(0, S.rects[1].t - S.rects[0].t - S.rects[0].h) : 8;
+        S.from = S.to = S.items.indexOf(S.el);
+        box.classList.add("sorting"); S.el.classList.remove("pressing"); S.el.classList.add("lifted");
+        navigator.vibrate && navigator.vibrate(12); S.loop = requestAnimationFrame(auto);
+    }
+    function place() {
+        const dy = S.cy - S.y + (scrollY - S.sy), r = S.rects[S.from], c = r.t + dy + r.h / 2;
+        S.el.style.transform = `translate3d(0,${dy}px,0) scale(1.02)`;
+        let to = S.from;
+        S.rects.forEach((q, i) => { const mid = q.t + q.h / 2; if (i < S.from && c < mid) to = Math.min(to, i); if (i > S.from && c > mid) to = Math.max(to, i); });
+        S.to = to;
+        S.items.forEach((it, i) => {
+            if (i === S.from) return;
+            const sh = S.from < to && i > S.from && i <= to ? -(r.h + S.gap) : S.from > to && i < S.from && i >= to ? r.h + S.gap : 0;
+            it.style.transform = sh ? `translate3d(0,${sh}px,0)` : "";
+        });
+    }
+    function auto() {
+        if (!S || !S.on) return;
+        if (S.cy < 70) scrollBy(0, -(70 - S.cy) / 4); else if (S.cy > innerHeight - 70) scrollBy(0, (S.cy - (innerHeight - 70)) / 4);
+        place(); S.loop = requestAnimationFrame(auto);
+    }
+    function move(e) {
+        if (!S || e.pointerId !== S.id) return;
+        S.cx = e.clientX; S.cy = e.clientY;
+        if (!S.on) { if (Math.hypot(S.cx - S.x, S.cy - S.y) > (S.touch ? 10 : 5)) { if (S.touch) cancel(); else lift(); } return; }
+        e.preventDefault(); place();
+    }
+    function up() {
+        const s = end(); if (!s) return;
+        if (!s.on) { clear(); return; }
+        noClickUntil = Date.now() + 450;
+        const ids = s.items.map(i => i.dataset.sid); ids.splice(s.to, 0, ids.splice(s.from, 1)[0]);
+        clear();
+        if (s.to !== s.from) onDrop(ids);
+        if (pendingRender) { pendingRender = false; renderAll(); }
+    }
+    function cancel() { end(); clear(); if (pendingRender) { pendingRender = false; renderAll(); } }
+    box.addEventListener("pointerdown", e => {
+        if (S || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("input,button,select,textarea")) return;
+        const el = e.target.closest(".sortable"); if (!el || !box.contains(el)) return;
+        S = { el, id: e.pointerId, x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, sy: scrollY, on: false, touch: e.pointerType !== "mouse" };
+        if (S.touch) { el.classList.add("pressing"); tm = setTimeout(lift, 380); }
+        addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", cancel);
+    });
+    box.addEventListener("click", e => { if (Date.now() < noClickUntil) { e.preventDefault(); e.stopPropagation(); } }, true);   // lepas drag ≠ centang
+    box.addEventListener("contextmenu", e => { if (S) e.preventDefault(); });
+}
+
+/* ===================== WIDGET DASHBOARD (menu Tampilan) ===================== */
+const getWidgets = () => state.widgets || normWidgets(null);
+function saveWidgets(list) { state.widgets = list; touch("widgets"); saveLocalCore(); applyWidgets(); renderTampilan(); schedulePush(); }
+function applyWidgets() {
+    let pend = null, vis = 0;
+    getWidgets().forEach((w, i) => {
+        const el = document.querySelector(`[data-w="${w.key}"]`); if (!el) return;
+        el.style.display = w.on ? "" : "none"; el.style.order = i + 1; el.classList.remove("w-full");
+        if (!w.on) return; vis++;
+        if (w.key === "hero") { if (pend) pend.classList.add("w-full"); pend = null; } else if (pend) pend = null; else pend = el;
+    });
+    if (pend) pend.classList.add("w-full");
+    $("emptyDash").hidden = vis > 0;
+    renderAgenda();
+    requestAnimationFrame(() => { heroChart && heroChart.resize(); trendChart && trendChart.resize(); });
+}
+function renderTampilan() {
+    const names = Object.fromEntries(WIDGETS);
+    $("widgetSettings").innerHTML = getWidgets().map(w => `<div class="wset-row sortable" data-sid="${w.key}"><i class="fa-solid fa-grip-vertical grip"></i><span class="wname">${names[w.key]}</span>
+        <button class="wtoggle" role="switch" aria-checked="${w.on}" data-wk="${w.key}"><span class="wbox"><i class="fa-solid fa-check"></i></span>Tampilkan</button></div>`).join("");
+}
+
+/* ===================== NAVIGASI ===================== */
+const VIEWS = ["dashboard", "performance", "history", "tampilan"];
+let view = "dashboard";
+function showView(v) {
+    view = VIEWS.includes(v) ? v : "dashboard";
+    VIEWS.forEach(n => $("view-" + n).classList.toggle("active", n === view));
+    document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+    scrollTo(0, 0); renderView();
+    requestAnimationFrame(() => { heroChart && heroChart.resize(); trendChart && trendChart.resize(); Object.values(perfCharts).forEach(c => c.resize()); });
+}
+function renderView() {
+    if (view === "performance") renderPerformance(); else if (view === "history") renderHistoryPage(); else if (view === "tampilan") renderTampilan();
+}
+
+/* ===================== PERFORMANCE ===================== */
+let perfRange = "30", perfMonth = 0; const perfCharts = {};
+const nf = n => Number(n).toLocaleString("id-ID");
+const kpi = (l, v, s) => `<div class="stat-box"><div class="stat-label">${l}</div><div class="stat-val">${v}</div><div class="stat-sub">${s || "&nbsp;"}</div></div>`;
+const keysOf = (a, b) => { const o = []; for (let k = a; k <= b; k = addDays(k, 1)) o.push(k); return o; };
+const shiftMonth = (y, m, d) => { const t = y * 12 + (m - 1) + d; return [Math.floor(t / 12), t % 12 + 1]; };
+function summarize(keys) {
+    let rec = 0, sum = 0, prod = 0, done = 0, total = 0, xp = 0;
+    keys.forEach(k => {
+        const p = state.history[k], t = state.tasksByDate[k];
+        if (p !== undefined) { rec++; sum += p; if (p >= STREAK_MIN) prod++; }
+        if (t) { done += countDone(t); total += t.length; xp += dayXp(t); }
+    });
+    return { recorded: rec, avg: rec ? Math.round(sum / rec) : 0, productive: prod, done, total, xp };
+}
+function rangeKeys(m) {
+    const ek = earliestKey() || state.today;
+    return keysOf(m === "7" ? addDays(state.today, -6) : m === "30" ? addDays(state.today, -29) : ek, state.today);
+}
+function drawChart(id, type, labels, data, color) {
+    if (!window.Chart) return;
+    const th = chartTheme(), c = perfCharts[id];
+    if (c) { c.data.labels = labels; c.data.datasets[0].data = data; c.options.scales.x.ticks.color = th.text; c.options.scales.y.ticks.color = th.text; c.options.scales.y.grid.color = th.grid; c.update(); return; }
+    perfCharts[id] = new Chart($(id), { type, data: { labels, datasets: [{ label: "Progress %", data, backgroundColor: color + "99", borderColor: color, borderWidth: 2, tension: .3, borderRadius: 4, spanGaps: false }] },
+        options: { maintainAspectRatio: false, plugins: { legend: { display: false } },
+            scales: { y: { min: 0, max: 100, grid: { color: th.grid }, ticks: { color: th.text } }, x: { grid: { display: false }, ticks: { color: th.text, maxTicksLimit: 10 } } } } });
+}
+function calHTML(y, m) {
+    let h = DAYS_SHORT_MON.map(d => `<div class="cal-dow">${d}</div>`).join("") + `<div class="calendar-day blank"></div>`.repeat(dow(makeKey(y, m, 1)));
+    for (let d = 1; d <= daysInMonth(y, m); d++) {
+        const k = makeKey(y, m, d), p = state.history[k];
+        h += `<div class="calendar-day ${p !== undefined ? "has-data " + tierOf(p) : ""} ${k > state.today ? "future" : ""} ${k === state.today ? "today" : ""}" title="${formatLong(k)}: ${p === undefined ? "belum ada data" : p + "%"}">${d}</div>`;
+    }
+    return h;
+}
+function activityStats(keys) {
+    const map = new Map();
+    keys.forEach(k => (state.tasksByDate[k] || []).forEach(x => {
+        let a = map.get(x.id); if (!a) map.set(x.id, a = { id: x.id, name: x.name, n: 0, d: 0, xp: 0 });
+        a.n++; a.name = x.name; if (x.done) { a.d++; a.xp += x.xp; }
+    }));
+    return [...map.values()].map(a => ({ ...a, rate: Math.round(a.d / a.n * 100) }));
+}
+function renderPerformance() {
+    document.querySelectorAll("#perfRange button").forEach(b => b.classList.toggle("on", b.dataset.r === perfRange));
+    const keys = rangeKeys(perfRange), S = summarize(keys), st = computeStreaks(state.history, state.today);
+    $("perfOverall").innerHTML = kpi("Aktivitas selesai", nf(S.done), `dari ${nf(S.total)} aktivitas`) + kpi("XP diperoleh", nf(S.xp), `Total akun: ${nf(getXp())} XP`)
+        + kpi("Rata-rata progres harian", S.avg + "%", `${S.recorded} hari tercatat`) + kpi("Hari produktif", S.productive, `progres ≥ ${STREAK_MIN}%`)
+        + kpi("Current Streak", st.current + " hari", "") + kpi("Best Streak", st.best + " hari", "");
+    // harian
+    const rec = keys.filter(k => state.history[k] !== undefined);
+    const pick = f => rec.reduce((a, k) => a === null || f(state.history[k], state.history[a]) ? k : a, null);
+    const best = pick((x, y) => x > y), low = pick((x, y) => x < y), n = keys.length;
+    const prev = perfRange === "all" ? null : summarize(keysOf(addDays(keys[0], -n), addDays(keys[0], -1)));
+    const dl = prev && prev.recorded && S.recorded ? S.avg - prev.avg : null;
+    $("perfDaily").innerHTML = kpi("Hari terbaik", best ? state.history[best] + "%" : "–", best ? formatShort(best) : "") + kpi("Hari terendah", low ? state.history[low] + "%" : "–", low ? formatShort(low) : "")
+        + kpi("Dibanding periode sebelumnya", dl === null ? "–" : (dl > 0 ? "+" : "") + dl + " poin", prev && prev.recorded ? `sebelumnya ${prev.avg}%` : "belum ada pembanding");
+    drawChart("perfDailyChart", "bar", keys.map(formatShort), keys.map(k => state.history[k] === undefined ? null : state.history[k]), "#8b5cf6");
+    // mingguan
+    const ws0 = weekStart(state.today), weeks = Array.from({ length: 8 }, (_, i) => addDays(ws0, -7 * (7 - i)));
+    const W = weeks.map(ws => ({ ws, sc: weekScore(state.history, ws), S: summarize(keysOf(ws, addDays(ws, 6)).filter(k => k <= state.today)) }));
+    const cur = W[7], prv = W[6], have = W.filter(x => x.sc.count), wd = cur.sc.count && prv.sc.count ? cur.sc.avg - prv.sc.avg : null;
+    $("perfWeekly").innerHTML = kpi("Weekly Score", cur.sc.avg + "%", `${cur.sc.count}/7 hari tercatat`) + kpi("Rata-rata mingguan", (have.length ? Math.round(have.reduce((a, x) => a + x.sc.avg, 0) / have.length) : 0) + "%", `${have.length} minggu berdata`)
+        + kpi("Aktivitas selesai", cur.S.done, "minggu ini") + kpi("Vs minggu lalu", wd === null ? "–" : (wd > 0 ? "+" : "") + wd + " poin", prv.sc.count ? `lalu ${prv.sc.avg}%` : "");
+    drawChart("perfWeeklyChart", "bar", W.map(x => "W" + isoWeek(x.ws).week), W.map(x => x.sc.count ? x.sc.avg : null), "#f59e0b");
+    // bulanan
+    const cp = parseKey(state.today), [y, m] = shiftMonth(cp.y, cp.m, perfMonth);
+    const mKeys = (yy, mm) => keysOf(makeKey(yy, mm, 1), makeKey(yy, mm, daysInMonth(yy, mm))).filter(k => k <= state.today);
+    const M = summarize(mKeys(y, m)), ek = earliestKey(), ep = ek ? parseKey(ek) : null;
+    setText("pmTitle", `${MONTHS_LONG[m - 1]} ${y}`);
+    $("perfMonthly").innerHTML = kpi("Rata-rata progres", M.avg + "%", `${M.recorded} hari tercatat`) + kpi("Total XP", nf(M.xp), "bulan ini") + kpi("Hari produktif", M.productive, `progres ≥ ${STREAK_MIN}%`);
+    const ms = Array.from({ length: 6 }, (_, i) => shiftMonth(y, m, i - 5));
+    drawChart("perfMonthlyChart", "line", ms.map(([a, b]) => MONTHS_SHORT[b - 1] + " " + String(a).slice(2)), ms.map(([a, b]) => { const r = summarize(mKeys(a, b)); return r.recorded ? r.avg : null; }), "#14b8a6");
+    $("perfCal").innerHTML = calHTML(y, m);
+    $("pmNext").disabled = perfMonth >= 0; $("pmPrev").disabled = !ep || y * 12 + m <= ep.y * 12 + ep.m;
+    // aktivitas
+    const A = activityStats(keys), maxN = Math.max(0, ...A.map(a => a.n)), cand = A.filter(a => a.n >= Math.min(3, maxN));
+    const top = (arr, f) => arr.reduce((a, x) => !a || f(x, a) ? x : a, null);
+    const mostDone = top(A, (x, a) => x.d > a.d), hi = top(cand, (x, a) => x.rate > a.rate || (x.rate === a.rate && x.d > a.d)), lo = top(cand, (x, a) => x.rate < a.rate);
+    $("perfActTop").innerHTML = A.length ? kpi("Paling sering selesai", mostDone ? esc(mostDone.name) : "–", mostDone ? mostDone.d + " kali" : "") + kpi("Penyelesaian tertinggi", hi ? esc(hi.name) : "–", hi ? hi.rate + "%" : "")
+        + kpi("Penyelesaian terendah", lo ? esc(lo.name) : "–", lo ? lo.rate + "%" : "") : "";
+    const live = new Set(getHabits().map(h => h.id));
+    $("perfActList").innerHTML = A.length ? A.sort((a, b) => b.d - a.d || b.rate - a.rate).map(a => `<div class="act-row"><div class="act-top"><span>${esc(a.name)}${live.has(a.id) ? "" : ' <small class="muted">(dihapus)</small>'}</span><span class="pct-chip ${tierOf(a.rate)}">${a.rate}%</span></div>
+        <div class="wk-bar ${tierOf(a.rate)}" style="margin-top:6px"><div class="wk-fill" style="width:${a.rate}%"></div></div><div class="act-meta">${a.d} dari ${a.n} hari • ${nf(a.xp)} XP</div></div>`).join("")
+        : `<div class="empty-note">Belum ada aktivitas tercatat pada periode ini.</div>`;
+}
+
+/* ===================== HISTORY ===================== */
+let hTab = "daily", hRange = "30", hDate = "", hSel = null, hLimit = 30;
+function renderHistoryPage() {
+    document.querySelectorAll("#histRange button").forEach(b => b.classList.toggle("on", b.dataset.r === hRange));
+    document.querySelectorAll("#histTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === hTab));
+    $("histDate").value = hDate;
+    const start = hRange === "all" ? "0000-01-01" : addDays(state.today, -(+hRange - 1)), st = computeStreaks(state.history, state.today);
+    const keys = Object.keys(state.history).filter(k => parseKey(k) && k <= state.today).sort().reverse();
+    const ek = keys.length ? keys[keys.length - 1] : null;
+    let h = "";
+    if (hTab === "daily") {
+        const ks = hDate ? keys.filter(k => k === hDate) : keys.filter(k => k >= start);
+        h = ks.slice(0, hLimit).map(k => {
+            const p = state.history[k], t = state.tasksByDate[k] || (k === state.today ? getTasks() : null), open = hSel === k;
+            let row = `<button class="h-row" data-d="${k}" aria-expanded="${open}"><span class="h-date">${formatLong(k)}</span><span class="h-meta">${t ? `${countDone(t)}/${t.length} aktivitas • ${nf(dayXp(t))} XP` : "rincian tidak tersimpan"}</span><span class="pct-chip ${tierOf(p)}">${p}%</span></button>`;
+            if (open) row += `<div class="h-detail">` + (t && t.length ? t.map(x => `<div class="h-line ${x.done ? "" : "no"}"><i class="fa-solid ${x.done ? "fa-circle-check" : "fa-circle-xmark"}" style="color:${x.done ? "var(--success-green)" : "var(--text-muted)"}"></i><span class="nm">${esc(x.name)}</span><span>${x.done ? "+" + x.xp : "0"} XP</span></div>`).join("")
+                + `<div class="h-total"><span>${countDone(t)} dari ${t.length} selesai</span><span>${nf(dayXp(t))} XP</span></div>` : `<div class="muted">Hanya persentase yang tersimpan untuk tanggal ini.</div>`) + `</div>`;
+            return row;
+        }).join("") || `<div class="empty-note">Tidak ada riwayat untuk filter ini.</div>`;
+        if (ks.length > hLimit) h += `<button class="link-btn" id="histMore">Tampilkan lebih banyak (${ks.length - hLimit} lagi)</button>`;
+    } else if (hTab === "weekly") {
+        h = `<div class="kpi-grid">${kpi("Current Streak", st.current + " hari", `api nyala ≥${STREAK_MIN}%`)}${kpi("Best Streak", st.best + " hari", "")}</div>`;
+        const rows = [];
+        if (ek) for (let ws = weekStart(state.today); ws >= weekStart(ek); ws = addDays(ws, -7)) {
+            if (addDays(ws, 6) < start || (hDate && ws !== weekStart(hDate))) continue;
+            const sc = weekScore(state.history, ws); if (!sc.count) continue;
+            const S = summarize(keysOf(ws, addDays(ws, 6)).filter(k => k <= state.today));
+            rows.push(`<div class="h-card"><div class="h-top"><b>Week ${isoWeek(ws).week} • ${formatRange(ws, addDays(ws, 6))}</b><span class="pct-chip ${tierOf(sc.avg)}">${sc.avg}%</span></div><div class="h-meta">Weekly Score ${sc.avg}% • ${S.done} aktivitas • ${nf(S.xp)} XP • ${sc.count}/7 hari • ${S.productive} hari produktif</div></div>`);
+        }
+        h += rows.join("") || `<div class="empty-note">Tidak ada rekap mingguan untuk filter ini.</div>`;
+    } else {
+        const rows = [];
+        if (ek) { const e = parseKey(ek), c = parseKey(state.today);
+            for (let [y, m] = [c.y, c.m]; y * 12 + m >= e.y * 12 + e.m; [y, m] = shiftMonth(y, m, -1)) {
+                const ks = keysOf(makeKey(y, m, 1), makeKey(y, m, daysInMonth(y, m))).filter(k => k <= state.today), S = summarize(ks);
+                if (!S.recorded || ks[ks.length - 1] < start || (hDate && hDate.slice(0, 7) !== makeKey(y, m, 1).slice(0, 7))) continue;
+                rows.push(`<div class="h-card"><div class="h-top"><b>${MONTHS_LONG[m - 1]} ${y}</b><span class="pct-chip ${tierOf(S.avg)}">${S.avg}%</span></div><div class="h-meta">Rata-rata ${S.avg}% • ${nf(S.xp)} XP • ${S.productive} hari produktif • ${S.recorded} hari tercatat</div></div>`);
+            } }
+        h = rows.join("") || `<div class="empty-note">Tidak ada rekap bulanan untuk filter ini.</div>`;
+    }
+    $("histBody").innerHTML = h;
+}
 
 /* ===================== INIT ===================== */
 function bindEvents() {
@@ -1064,8 +1490,11 @@ function bindEvents() {
     $("btnSaveHabit").onclick = addHabit; $("btnSaveAgenda").onclick = addAgenda;
     $("taskInput").addEventListener("keydown", e => { if (e.key === "Enter") addHabit(); });
     $("agendaInputTitle").addEventListener("keydown", e => { if (e.key === "Enter") addAgenda(); });
-    $("tasks").addEventListener("change", e => { const i = e.target.dataset.toggle; if (i !== undefined) toggleTask(+i); });
-    $("tasks").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (b) delTask(+b.dataset.del); });
+    $("tasks").addEventListener("change", e => { const i = e.target.dataset.toggle; if (i !== undefined) toggleTask(i); });
+    $("tasks").addEventListener("click", e => {
+        const b = e.target.closest("[data-del]"), ed = e.target.closest("[data-edit]");
+        if (b) delTask(b.dataset.del); else if (ed) openEdit(ed.dataset.edit);
+    });
     $("agendaContainer").addEventListener("change", e => { const id = e.target.dataset.agenda; if (id !== undefined) toggleAgenda(+id); });
     $("agendaContainer").addEventListener("click", e => { const b = e.target.closest("[data-agenda-del]"); if (b) delAgenda(+b.dataset.agendaDel); });
     $("wkPrev").onclick = () => { weekOffset--; renderAll(); };
@@ -1077,6 +1506,26 @@ function bindEvents() {
         if (document.visibilityState === "visible") { tick(); if (Date.now() - lastPull > 60000) sync(true); }
     });
     window.addEventListener("online", () => sync(true));
+    makeSortable($("tasks"), reorderHabits);
+    makeSortable($("widgetSettings"), ids => { const ws = getWidgets(); saveWidgets(ids.map(k => ws.find(w => w.key === k)).filter(Boolean)); });
+    $("widgetSettings").addEventListener("click", e => { const b = e.target.closest("[data-wk]"); if (b) saveWidgets(getWidgets().map(w => w.key === b.dataset.wk ? { ...w, on: !w.on } : w)); });
+    $("btnResetWidgets").onclick = () => saveWidgets(normWidgets(null));
+    document.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { toggleSidebar(false); if (location.hash === "#" + b.dataset.nav) showView(b.dataset.nav); else location.hash = b.dataset.nav; });
+    addEventListener("hashchange", () => showView(location.hash.slice(1)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { toggleSidebar(false); closeModal(); } });
+    $("editCancel").onclick = closeModal; $("editSave").onclick = saveEdit;
+    $("editModal").addEventListener("click", e => { if (e.target === $("editModal")) closeModal(); });
+    $("editModal").addEventListener("keydown", e => { if (e.key === "Enter") saveEdit(); });
+    $("perfRange").onclick = e => { const b = e.target.closest("[data-r]"); if (b) { perfRange = b.dataset.r; renderPerformance(); } };
+    $("pmPrev").onclick = () => { perfMonth--; renderPerformance(); }; $("pmNext").onclick = () => { if (perfMonth < 0) { perfMonth++; renderPerformance(); } };
+    $("histRange").onclick = e => { const b = e.target.closest("[data-r]"); if (b) { hRange = b.dataset.r; hLimit = 30; renderHistoryPage(); } };
+    $("histTabs").onclick = e => { const b = e.target.closest("[data-t]"); if (b) { hTab = b.dataset.t; renderHistoryPage(); } };
+    $("histDate").onchange = e => { hDate = e.target.value; hSel = hDate || null; renderHistoryPage(); };
+    $("histClear").onclick = () => { hDate = ""; hSel = null; renderHistoryPage(); };
+    $("histBody").onclick = e => {
+        if (e.target.closest("#histMore")) { hLimit += 30; renderHistoryPage(); return; }
+        const r = e.target.closest("[data-d]"); if (r) { hSel = hSel === r.dataset.d ? null : r.dataset.d; renderHistoryPage(); }
+    };
 }
 
 (function init() {
@@ -1084,9 +1533,11 @@ function bindEvents() {
     Object.assign(state, local, { today: todayKeyNow() });
     reconcileHistory(state, state.today);          // perbaiki riwayat lama yang tidak cocok dengan checklist tersimpan
     saveLocalCore();
+    if (state.xp != null) migrateXp();
     bindEvents();
     applyTheme();
     renderAll();
+    showView(location.hash.slice(1));
     setInterval(tick, 1000);
     sync(true);
 })();
