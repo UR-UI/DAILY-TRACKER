@@ -1,166 +1,1007 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UTBK Performance Tracker v2</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--bg:#f4f7fc;--card:#fff;--text:#172033;--muted:#64748b;--border:#e2e8f0;--blue:#2563eb;--purple:#7c3aed;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--teal:#14b8a6;--shadow:0 8px 30px rgba(15,23,42,.06)}
-[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--shadow:0 8px 30px rgba(0,0,0,.2)}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Tahoma,sans-serif}body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:50px}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:76px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}.top-left{display:flex;align-items:center;gap:12px}.menu{border:0;background:var(--bg);color:var(--text);width:42px;height:42px;border-radius:10px}.greeting{font-size:1.1rem}.info{display:flex;gap:12px;margin-top:4px;font-size:.75rem;color:var(--muted)}.avatar{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}.layout{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:20px}.sidebar{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;height:fit-content;position:sticky;top:96px}.profile{display:flex;gap:12px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:15px}.nav{display:flex;flex-direction:column;gap:5px}.nav a{padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:600}.nav a:hover,.nav a.active{background:var(--bg);color:var(--blue)}.theme{margin-top:25px;border-top:1px solid var(--border);padding-top:15px;display:flex;justify-content:space-between;align-items:center}.main{display:grid;grid-template-columns:7fr 5fr;gap:20px}.left,.right{display:flex;flex-direction:column;gap:20px}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}.hero{grid-column:1/-1;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;min-height:170px}.hero h1{font-size:2.7rem}.hero p{opacity:.9}.hero-right{display:flex;align-items:center;gap:24px}.hero-circle{width:110px;height:110px;position:relative}.hero-circle span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.3rem;font-weight:800}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-title h2{font-size:1.05rem}.section-title small{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:var(--bg);border-radius:12px;padding:13px}.metric label{font-size:.72rem;color:var(--muted);display:block}.metric strong{display:block;font-size:1.35rem;margin-top:4px}.metric small{color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:5px}.input,.select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);outline:none}.input:focus,.select:focus{border-color:var(--blue)}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700}.btn-blue{background:var(--blue);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-red{background:rgba(239,68,68,.1);color:var(--red)}.btn-ghost{background:var(--bg);color:var(--text)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.task{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-left:4px solid var(--blue);border-radius:11px;padding:11px 12px;margin-bottom:8px}.task.done{border-left-color:var(--green);opacity:.72}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-main{display:flex;gap:10px;align-items:center;min-width:0}.task-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xp{font-size:.72rem;color:var(--muted);font-weight:700}.delete{background:transparent;border:0;color:var(--red);padding:4px}.agenda{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-left:4px solid var(--blue);padding:11px 12px;border-radius:11px;margin-bottom:8px}.agenda.today{border-left-color:var(--red)}.agenda.done{border-left-color:var(--green);opacity:.65}.agenda-main{display:flex;gap:10px;min-width:0}.agenda-title{font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.muted{color:var(--muted);font-size:.75rem}.progress-wrap{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:10px}.progress{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:.3s}.score-box{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.score-big{font-size:2rem;font-weight:900}.score-grade{font-size:.8rem;color:var(--muted)}.weekly-list{display:flex;flex-direction:column;gap:9px}.week-row{display:grid;grid-template-columns:70px 1fr 55px;gap:10px;align-items:center;font-size:.8rem}.bar-bg{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:var(--teal);border-radius:99px}.calendar-head{display:flex;justify-content:space-between;align-items:center}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.cal-head{font-size:.7rem;text-align:center;color:var(--muted);font-weight:700}.cal-day{min-height:38px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:.75rem;position:relative}.cal-day.done{background:var(--green);color:#fff}.cal-day.partial{background:rgba(16,185,129,.25)}.cal-day.today{outline:2px solid var(--blue);outline-offset:1px}.legend{display:flex;gap:12px;font-size:.7rem;color:var(--muted);margin-top:10px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}.chart-box{height:220px}.history{width:100%;border-collapse:collapse}.history th,.history td{padding:9px 6px;border-bottom:1px solid var(--border);font-size:.78rem;text-align:left}.history th{color:var(--muted);font-weight:600}.pill{display:inline-block;padding:4px 8px;border-radius:99px;font-weight:800;font-size:.7rem}.pill-good{background:rgba(16,185,129,.12);color:var(--green)}.pill-mid{background:rgba(245,158,11,.12);color:var(--orange)}.pill-low{background:rgba(239,68,68,.12);color:var(--red)}.empty{color:var(--muted);font-size:.8rem;padding:8px 0}.notice{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);padding:11px;border-radius:11px;font-size:.78rem;margin-bottom:12px}.danger{color:var(--red)}@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{display:none}.main{grid-template-columns:1fr}.hero{grid-column:auto}}@media(max-width:650px){.topbar{padding:0 12px}.info{gap:6px;font-size:.65rem}.layout{padding:10px}.card{padding:14px}.hero{padding:16px;min-height:140px}.hero h1{font-size:2rem}.hero-right{gap:10px}.hero-circle{width:80px;height:80px}.metrics{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.week-row{grid-template-columns:55px 1fr 45px}.task-name,.agenda-title{max-width:55vw}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Tracker - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== HERO CARD MINI ===== */
+        .hero-info-box{
+            display:flex;
+            align-items:center;
+            gap:18px;
+            background:rgba(255,255,255,.1);
+            padding:18px;
+            border-radius:22px;
+            backdrop-filter:blur(12px);
+            min-width:260px;
+            transition:.3s;
+        }
+        
+        .hero-info-box:hover{
+            background:rgba(255,255,255,.16);
+        }
+        
+        .hero-icon{
+            width:64px;
+            height:64px;
+            border-radius:18px;
+            background:rgba(255,255,255,.13);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:26px;
+            color:white;
+        }
+        
+        .hero-info-text{
+            display:flex;
+            flex-direction:column;
+        }
+        
+        .hero-label{
+            font-size:16px;
+            opacity:.8;
+        }
+        
+        .hero-value{
+            font-size:22px;
+            font-weight:700;
+        }
+        
+        .hero-quote{
+            margin-top:25px;
+            width:max-content;
+            background:rgba(255,255,255,.1);
+            padding:18px 28px;
+            border-radius:22px;
+            display:flex;
+            align-items:center;
+            gap:15px;
+            font-size:20px;
+        }
+        
+        .hero-quote i{
+            font-size:24px;
+        }
+        
+        /* tombol hapus merah */
+        .btn-del{
+            width:34px;
+            height:34px;
+            border:none;
+            background:rgba(239,68,68,.15);
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            cursor:pointer;
+            transition:.3s;
+        }
+        
+        .btn-del i{
+            color:#ef4444 !important;
+        }
+        
+        .btn-del:hover{
+            background:#ef4444;
+        }
+        
+        .btn-del:hover i{
+            color:white !important;
+        }
+        
+        /* ==================== MULTICOLOR PALETTE ENGINE ==================== */
+        :root {
+            --bg-main: #f4f7fc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --transition-speed: 0.3s;
+
+            /* Warna Ikonik Masing-masing Komponen */
+            --brand-color: #f59e0b;      
+            --hero-blue: #2563eb;        
+            --target-red: #ef4444;       
+            --success-green: #10b981;    
+            --chart-purple: #8b5cf6;     
+            --calendar-teal: #14b8a6;    
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; transition: background-color var(--transition-speed); padding-bottom: 60px; }
+        
+        /* Layout Grid */
+        .dashboard-container { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 20px; max-width: 1400px; margin: 0 auto; }
+        @media (min-width: 1024px) {
+            .dashboard-container { grid-template-columns: 280px 1fr; }
+            .main-content { grid-column: 2; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+            .col-left { grid-column: span 7; display: flex; flex-direction: column; gap: 20px; }
+            .col-right { grid-column: span 5; display: flex; flex-direction: column; gap: 20px; }
+        }
+
+        /* Topbar & Header */
+        .topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+        .profile-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar { width: 42px; height: 42px; background: var(--hero-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; }
+
+        /* Card Base */
+        .card { background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border); padding: 20px; transition: transform 0.2s; position: relative; }
+        .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+
+        /* Hero Banner Widget */
+        .hero-widget { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; display: flex; justify-content: space-between; align-items: center; overflow: hidden; grid-column: span 12; }
+        .hero-text h1 { font-size: 1.8rem; margin-bottom: 5px; }
+        .hero-chart-box { width: 100px; height: 100px; position: relative; }
+        .hero-percent { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 1.2rem; }
+
+        /* Task & Agenda Styling */
+        .task-item, .agenda-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--bg-main); border-radius: 12px; margin-bottom: 8px; border-left: 4px solid var(--hero-blue); }
+        .task-item.done { border-left-color: var(--success-green); opacity: 0.7; }
+        .task-item.done .task-text { text-decoration: line-through; color: var(--text-muted); }
+        .task-left { display: flex; align-items: center; gap: 10px; }
+        
+        /* Agenda Specific Colors */
+        .agenda-item.urgent { border-left-color: var(--target-red); background: rgba(239, 68, 68, 0.05); }
+        .agenda-item.completed { border-left-color: var(--success-green); opacity: 0.6; }
+        .agenda-item.completed .agenda-text { text-decoration: line-through; }
+        .agenda-date { font-size: 0.8rem; color: var(--text-muted); display: block; }
+
+        /* Inputs & Buttons */
+        .input-group { display: flex; gap: 8px; margin-top: 10px; }
+        .input-control { flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); }
+        .btn { padding: 10px 16px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-primary { background: var(--hero-blue); color: white; }
+        .btn-success { background: var(--success-green); color: white; }
+        .btn-add-trigger { background: transparent; color: var(--hero-blue); border: 1px dashed var(--hero-blue); width: 100%; justify-content: center; margin-top: 5px; }
+
+        /* Grid Statistik */
+        .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .stat-box { background: var(--bg-main); padding: 14px; border-radius: 12px; text-align: center; }
+        .stat-val { font-size: 1.4rem; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+
+        /* Matrix Kalender Mini */
+        .matrix-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+        .calendar-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; background: var(--bg-main); border-radius: 6px; font-weight: 500; }
+        .calendar-day.active-100 { background: var(--success-green); color: white; }
+        .calendar-day.active-50 { background: rgba(16, 185, 129, 0.3); color: var(--text-main); }
+
+        /* Table History */
+        .history-table { width: 100%; border-collapse: collapse; }
+        .history-table td { padding: 10px 0; border-bottom: 1px solid var(--border); }
+
+        /* Sidebar container */
+        .sidebar-container { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--bg-card); border-right: 1px solid var(--border); z-index: 1000; transition: left 0.3s ease; padding: 20px; display: flex; flex-direction: column; }
+        .sidebar-container.active { left: 0; }
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 999; display: none; }
+        .sidebar-overlay.active { display: block; }
+        .sidebar-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; color: var(--text-main); text-decoration: none; font-weight: 500; margin-bottom: 5px; }
+        .sidebar-menu-item:hover, .sidebar-menu-item.active { background: var(--bg-main); color: var(--hero-blue); }
+
+        /* Utility style */
+        .flex-col { display: flex; flex-direction: column; gap: 6px; }
+        .badge-sidebar { background: var(--brand-color); color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; margin-left: auto; }
+        .dark-toggle-container { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid var(--border); }
+
+        /* Quick Reminder Banner */
+        .reminder-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #d97706; padding: 12px; border-radius: 12px; margin-bottom: 15px; grid-column: span 12; display: none; flex-direction: column; gap: 5px; }
+        [data-theme="dark"] .reminder-banner { background: #78350f; border-color: #d97706; color: #fef3c7; }
+        .reminder-banner h4 { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; }
+
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+        @media (max-width: 767px) {
+            /* Topbar */
+            .topbar {
+                padding: 10px 14px;
+                flex-wrap: nowrap;
+                align-items: center;
+            }
+
+            #greeting {
+                font-size: 1rem !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 200px;
+            }
+
+            /* Fix topbar info bar overflow */
+            .topbar-info-bar {
+                width: auto !important;
+                max-width: 100% !important;
+                flex-wrap: wrap !important;
+                font-size: 0.68rem !important;
+                gap: 5px !important;
+                padding: 4px 9px !important;
+                row-gap: 2px !important;
+            }
+
+            .topbar > div:first-child {
+                flex: 1;
+                min-width: 0;
+                overflow: hidden;
+            }
+
+            /* Dashboard padding */
+            .dashboard-container {
+                padding: 10px;
+                gap: 10px;
+            }
+
+            /* Make main content stack properly */
+            .main-content {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+            }
+
+            /* col-left and col-right stack with gaps */
+            .col-left,
+            .col-right {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+                width: 100% !important;
+            }
+
+            /* Card sizing */
+            .card {
+                padding: 14px 13px;
+                border-radius: 12px;
+            }
+
+            .card-title {
+                font-size: 1rem;
+            }
+
+            /* Hero widget */
+            .hero-widget {
+                padding: 16px;
+                flex-direction: row;
+                gap: 12px;
+                align-items: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem !important;
+                line-height: 1.1;
+            }
+
+            .hero-chart-box {
+                width: 80px !important;
+                height: 80px !important;
+                flex-shrink: 0;
+            }
+
+            .hero-percent {
+                font-size: 1rem !important;
+            }
+
+            /* Stats grid - 2 cols is fine, reduce padding */
+            .stat-grid {
+                gap: 8px;
+            }
+
+            .stat-box {
+                padding: 11px 10px;
+            }
+
+            .stat-val {
+                font-size: 1.2rem;
+            }
+
+            /* Task items - no text overflow */
+            .task-item {
+                flex-wrap: nowrap;
+                min-width: 0;
+            }
+
+            .task-left {
+                min-width: 0;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .task-text {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                max-width: calc(100vw - 160px);
+            }
+
+            /* Prevent iOS auto-zoom on input focus */
+            .input-control {
+                font-size: 16px !important;
+            }
+
+            /* Buttons - minimum touch target */
+            .btn {
+                min-height: 40px;
+                padding: 9px 14px;
+            }
+
+            .btn-add-trigger {
+                min-height: 40px;
+                padding: 9px 14px;
+            }
+
+            /* Agenda item */
+            .agenda-item {
+                flex-wrap: nowrap;
+                min-width: 0;
+            }
+
+            .agenda-item .task-left {
+                min-width: 0;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .agenda-text {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                display: block;
+                max-width: calc(100vw - 120px);
+            }
+
+            /* Calendar matrix - smaller cells */
+            .calendar-day {
+                font-size: 0.72rem;
+            }
+
+            /* History table */
+            .history-table td {
+                padding: 8px 4px;
+                font-size: 0.85rem;
+            }
+
+            /* Trend chart */
+            #trendChart {
+                max-height: 150px;
+            }
+
+            /* Input group - stacks well */
+            .input-group {
+                gap: 6px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 360px) {
+            .topbar-info-bar {
+                font-size: 0.62rem !important;
+                gap: 4px !important;
+            }
+
+            #greeting {
+                font-size: 0.9rem !important;
+                max-width: 160px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.9rem !important;
+            }
+        }
+    </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="top-left">
-    <button class="menu" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
-    <div><div class="greeting" id="greeting">☀️ Selamat Pagi, Umar!</div><div class="info"><span id="dayInfo">Day --</span><span>•</span><span id="weekInfo">Week --</span><span>•</span><span id="timeRemaining">--</span></div></div>
-  </div>
-  <div class="avatar" id="avatar">U</div>
-</header>
 
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="profile"><div class="avatar" id="profileAvatar">U</div><div><b id="profileName">Umar</b><div class="muted">UTBK Performance Tracker</div></div></div>
-  <nav class="nav"><a class="active" href="#dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a><a href="#performance"><i class="fa-solid fa-bullseye"></i> Performance</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i> History</a></nav>
-  <div class="theme"><span><i class="fa-solid fa-moon"></i> Dark Mode</span><input id="darkToggle" type="checkbox" onchange="toggleTheme()"></div>
-</aside>
+    <div class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="btn" onclick="toggleSidebar()" style="padding: 8px 12px; background: var(--bg-main); height: 42px;"><i class="fa-solid fa-bars"></i></button>
+            
+            <div>
+                <h2 id="greeting" style="font-size: 1.2rem; font-weight: 700;">☀️ Selamat Pagi, Umar!</h2>
+                
+                <div class="topbar-info-bar" style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.15); padding: 5px 12px; border-radius: 8px; display: flex; gap: 12px; align-items: center; font-size: 0.78rem; font-weight: 600; margin-top: 6px;">
+                    <span id="dayInfo" style="color: var(--text-main);"><i class="fa-solid fa-calendar" style="margin-right: 4px; color: var(--hero-blue);"></i> Day -- / --</span>
+                    <span style="color: var(--border);">|</span>
+                    <span id="weekInfo" style="color: var(--text-main);"><i class="fa-solid fa-layer-group" style="margin-right: 4px; color: var(--chart-purple);"></i> Week --</span>
+                    <span style="color: var(--border);">|</span>
+                    <span id="timeRemaining" style="color: var(--target-red) !important; font-weight: 700;">⏳ -- j -- m lagi</span>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="profile-area" onclick="toggleSidebar()">
+                <div class="avatar" id="topbarAvatar">U</div>
+            </div>
+        </div>
+    </div>
 
-<main class="main" id="dashboard">
-<section class="card hero">
-  <div><div class="muted" style="color:#ddd">TODAY'S PERFORMANCE</div><h1 id="heroScore">0%</h1><p id="heroMessage">Masukkan data performa hari ini. Jangan cuma menghitung berapa banyak yang dikerjakan.</p></div>
-  <div class="hero-right"><div class="hero-circle"><canvas id="heroChart"></canvas><span id="heroCircleText">0%</span></div></div>
-</section>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar-container" id="sidebarContainer">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border);">
+            <div class="avatar" id="profileAvatar">U</div>
+            <div>
+                <h4 id="profileName">Umar</h4>
+                <span style="font-size: 0.8rem; color: var(--text-muted);" id="dayInfoSidebar">Day 0 / 365</span>
+            </div>
+        </div>
+        <nav style="display: flex; flex-direction: column; flex: 1;">
+            <a href="#" class="sidebar-menu-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <div class="sidebar-menu-item"><i class="fa-solid fa-trophy"></i> Rank<span class="badge-sidebar" id="sidebarBadge">Level -</span></div>
+            
+            <div class="dark-toggle-container">
+                <span style="font-weight: 500; font-size: 0.9rem;"><i class="fa-solid fa-moon"></i> Dark Mode</span>
+                <input type="checkbox" id="darkThemeCheckbox" onchange="toggleThemeLayout()" style="width: 35px; height: 18px; cursor: pointer;">
+            </div>
+        </nav>
+    </div>
 
-<div class="left">
-<section class="card" id="performance">
- <div class="section-title"><h2><i class="fa-solid fa-bullseye" style="color:var(--blue)"></i> Performance Harian</h2><small>Data yang benar-benar relevan ke UTBK</small></div>
- <div class="form-grid">
-  <div class="field"><label>Jam belajar fokus</label><input class="input" id="studyHours" type="number" min="0" step="0.25" placeholder="contoh: 3.5"></div>
-  <div class="field"><label>Jumlah soal dikerjakan</label><input class="input" id="questions" type="number" min="0" placeholder="contoh: 80"></div>
-  <div class="field"><label>Jumlah benar</label><input class="input" id="correct" type="number" min="0" placeholder="contoh: 60"></div>
-  <div class="field"><label>Skor Tryout (0–1000)</label><input class="input" id="toScore" type="number" min="0" max="1000" placeholder="kosongkan jika tidak TO"></div>
-  <div class="field"><label>Topik terlemah hari ini</label><input class="input" id="weakTopic" type="text" placeholder="contoh: PPU - ide pokok"></div>
-  <div class="field"><label>Kualitas review</label><select class="select" id="reviewQuality"><option value="0">Belum review</option><option value="1">Sekilas</option><option value="2">Review sampai paham</option><option value="3">Bisa jelaskan ulang</option></select></div>
- </div>
- <div class="actions"><button class="btn btn-blue" onclick="savePerformance()"><i class="fa-solid fa-floppy-disk"></i> Simpan Performance</button><button class="btn btn-ghost" onclick="resetPerformanceForm()">Reset</button></div>
- <div class="metrics" style="margin-top:15px">
-   <div class="metric"><label>Accuracy</label><strong id="accuracyMetric">0%</strong><small>benar / soal</small></div>
-   <div class="metric"><label>Deep Work</label><strong id="hoursMetric">0j</strong><small>fokus hari ini</small></div>
-   <div class="metric"><label>TO Score</label><strong id="toMetric">—</strong><small id="toDelta">belum ada TO</small></div>
- </div>
-</section>
+    <div class="dashboard-container">
+        <div class="main-content" style="grid-column: 1 / -1;">
+            
+            <div class="reminder-banner" id="todayReminderBanner">
+                <h4><i class="fa-solid fa-thumbtack"></i> 📌 Pengingat Penting Hari Ini:</h4>
+                <ul id="todayReminderList" style="padding-left: 20px; font-size: 0.9rem; font-weight: 500;"></ul>
+            </div>
 
-<section class="card">
- <div class="section-title"><h2><i class="fa-solid fa-list-check" style="color:var(--green)"></i> Daily Habit</h2><small id="habitStatus">0 / 0 selesai</small></div>
- <div id="tasks"></div>
- <div class="actions"><input class="input" id="habitInput" placeholder="Tambah habit..." style="flex:1"><button class="btn btn-green" onclick="addHabit()">+ Habit</button></div>
-</section>
+            <div class="card hero-widget">
+                <div class="hero-text">
+                    <h1 id="heroPercent">0%</h1>
+                    <p style="font-size: 0.9rem; opacity: 0.9;" id="today">Sabtu, 20 Juni 2026</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 8px; font-style: italic;" id="motivation">"Discipline today, success tomorrow."</p>
+                </div>
+                <div class="hero-chart-box">
+                    <canvas id="heroCircleChart"></canvas>
+                    <div class="hero-percent" id="barPercentText">0%</div>
+                </div>
+            </div>
 
-<section class="card">
- <div class="section-title"><h2><i class="fa-solid fa-chart-line" style="color:var(--purple)"></i> Tren 7 Hari</h2><small>Performance score</small></div>
- <div class="chart-box"><canvas id="trendChart"></canvas></div>
-</section>
-</div>
+            <div class="col-left">
+                <div class="card" id="widget-progress">
+                    <div class="card-title" style="color: var(--success-green);">
+                        <i class="fa-solid fa-circle-check"></i> ✅ Daily Habit Tracker
+                    </div>
+                    <div style="width: 100%; background: var(--border); height: 6px; border-radius: 10px; margin-bottom: 15px; overflow: hidden;">
+                        <div id="bar" style="width: 0%; height: 100%; background: var(--success-green); transition: width 0.3s ease;"></div>
+                    </div>
+                    <div id="tasks" class="flex-col"></div>
+                    
+                    <button class="btn btn-add-trigger" onclick="focusInput('habit')"><i class="fa-solid fa-plus"></i> Tambah Habit Harian</button>
+                    <div class="input-group" id="inputWrapperHabit" style="display: none;">
+                        <input type="text" class="input-control" id="taskInput" placeholder="Nama kebiasaan baru...">
+                        <button class="btn btn-success" onclick="addHabitTemplate()">Simpan</button>
+                    </div>
+                </div>
 
-<div class="right">
-<section class="card">
- <div class="section-title"><h2><i class="fa-solid fa-calendar-days" style="color:var(--teal)"></i> Agenda</h2></div>
- <div id="agenda"></div>
- <div class="form-grid"><input class="input" id="agendaTitle" placeholder="Agenda"><input class="input" id="agendaDate" type="date"></div>
- <div class="actions"><button class="btn btn-blue" onclick="addAgenda()">+ Agenda</button></div>
-</section>
+                <div class="card">
+                    <div class="card-title" style="color: var(--target-red);">
+                        <i class="fa-solid fa-calendar-days"></i> 📌 Agenda & Pengingat Tanggal
+                    </div>
+                    <div id="agendaContainer" class="flex-col"></div>
+                    
+                    <button class="btn btn-add-trigger" style="color: var(--target-red); border-color: var(--target-red);" onclick="focusInput('agenda')"><i class="fa-solid fa-plus"></i> Tambah Agenda Baru</button>
+                    <div class="input-group" id="inputWrapperAgenda" style="display: none; flex-direction: column;">
+                        <input type="text" class="input-control" id="agendaInputTitle" placeholder="Isi agenda (cth: Bayar UKT, Ujian UTBK)..." style="width:100%;">
+                        <div style="display:flex; gap:8px; width:100%; margin-top:5px;">
+                            <input type="date" class="input-control" id="agendaInputDate">
+                            <button class="btn btn-primary" style="background: var(--target-red);" onclick="addUpcomingAgenda()">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-<section class="card">
- <div class="section-title"><h2><i class="fa-solid fa-ranking-star" style="color:var(--orange)"></i> Weekly Score</h2><small id="weekLabel">Minggu ini</small></div>
- <div class="score-box"><div><div class="score-big" id="weeklyScore">0</div><div class="score-grade" id="weeklyGrade">Belum cukup data</div></div><div style="text-align:right"><div class="muted">Streak</div><strong id="streak">0 hari</strong></div></div>
- <div class="weekly-list" style="margin-top:15px" id="weeklyBreakdown"></div>
-</section>
+            <div class="col-right">
+                <div class="card" id="widget-statistik">
+                    <div class="card-title"><i class="fa-solid fa-chart-simple"></i> Statistik & Progress</div>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Current Streak</div>
+                            <div class="stat-val" id="streak">0 Hari</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;" id="bestStreak">Best: 0 Hari</div>
+                        </div>
+                        <div class="stat-box">
+                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-shield-halved" style="color: #8b5cf6;"></i> Rank Tier</div>
+                            <div class="stat-val" style="font-size:1.1rem; padding: 4px 0;" id="achievement">-</div>
+                        </div>
+                        <div class="stat-box">
+                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-star" style="color: #eab308;"></i> Total XP</div>
+                            <div class="stat-val" id="xp" style="color: #eab308;">0</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted);" id="xpNeeded">--</div>
+                        </div>
+                        <div class="stat-box">
+                            <div style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-list-check"></i> Hari Ini</div>
+                            <div class="stat-val" id="completedTasks" style="font-size:1.2rem;">0 / 0</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted);" id="taskMiniStatus">0 selesai</div>
+                        </div>
+                    </div>
+                </div>
 
-<section class="card">
- <div class="calendar-head"><div class="section-title" style="margin:0"><h2><i class="fa-solid fa-calendar" style="color:var(--teal)"></i> Kalender</h2></div><small id="calendarMonth"></small></div>
- <div class="calendar" id="calendar"></div>
- <div class="legend"><span><i class="dot" style="background:var(--green)"></i> ≥80%</span><span><i class="dot" style="background:rgba(16,185,129,.35)"></i> ada progres</span><span><i class="dot" style="background:var(--bg);border:1px solid var(--border)"></i> kosong</span></div>
-</section>
+                <div class="card">
+                    <div class="card-title" style="color: var(--calendar-teal); margin-bottom: 5px;"><i class="fa-solid fa-calendar-days"></i> Juni 2026 Matrix</div>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Konsistensi Tracker Bulan Ini</span>
+                    <div class="matrix-grid" id="calendarMatrix"></div>
+                </div>
 
-<section class="card" id="history">
- <div class="section-title"><h2><i class="fa-solid fa-clock-rotate-left"></i> History</h2><small>7 hari terakhir</small></div>
- <div id="historyTable"></div>
-</section>
-</div>
-</main>
-</div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--chart-purple);"><i class="fa-solid fa-chart-line"></i> Trend Grafik 7 Hari</div>
+                    <div style="height: 160px; position: relative;"><canvas id="trendChart"></canvas></div>
+                </div>
 
-<script>
-const DB_URL="https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json";
-const TZ="Asia/Jakarta";
-const defaultHabits=["Bangun tepat waktu","Olahraga","Membaca 10 halaman","Belajar fokus","Minum air cukup","Merapikan kamar","Tidur tepat waktu","Belajar coding 30 menit","Jurnal malam"];
-let name=localStorage.getItem("inputNama")||"Umar";
-let habits=JSON.parse(localStorage.getItem("habits_v2")||"null")||defaultHabits;
-let tasks=JSON.parse(localStorage.getItem("tasks_v2")||"null")||habits.map(name=>({name,done:false}));
-let performances=JSON.parse(localStorage.getItem("performance_v2")||"{}");
-let agendas=JSON.parse(localStorage.getItem("agendas_v2")||"[]");
-let xp=Number(localStorage.getItem("xp_v2")||0);
-let heroChart,trendChart;
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Progres Harian</div>
+                    <div id="history"></div>
+                    <div id="pieTotalText" style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 10px; display: none;"></div>
+                    <div style="height: 100px; display: none;"><canvas id="pieChart"></canvas></div>
+                </div>
+            </div>
 
-function keyFor(date=new Date()){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(date)}
-function parseKey(k){return new Date(k+"T00:00:00+07:00")}
-const today=keyFor();
-function fmtDate(k){return parseKey(k).toLocaleDateString("id-ID",{day:"numeric",month:"short"})}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]))}
-function saveLocal(){localStorage.setItem("inputNama",name);localStorage.setItem("habits_v2",JSON.stringify(habits));localStorage.setItem("tasks_v2",JSON.stringify(tasks));localStorage.setItem("performance_v2",JSON.stringify(performances));localStorage.setItem("agendas_v2",JSON.stringify(agendas));localStorage.setItem("xp_v2",xp)}
-function firebaseSave(){const payload={performance:performances,habits,tasks:{[today]:tasks},agendas,xp,nama:name};fetch(DB_URL,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}).catch(()=>{})}
-function saveAll(){saveLocal();firebaseSave()}
+        </div>
+    </div>
 
-function performanceScore(p){
- if(!p)return 0;
- let hours=Math.min(Number(p.hours||0)/5,1)*25;
- let q=Math.min(Number(p.questions||0)/100,1)*15;
- let acc=Number(p.questions||0)?Math.min(Number(p.correct||0)/Number(p.questions||1),1)*25:0;
- let review=(Number(p.review||0)/3)*15;
- let to=p.toScore!==null&&p.toScore!==""?Math.min(Number(p.toScore)/800,1)*20:0;
- return Math.round(hours+q+acc+review+to);
-}
-function accuracy(p){return Number(p?.questions||0)?Math.round(Number(p.correct||0)/Number(p.questions)*100):0}
-function grade(s){return s>=85?"Excellent":s>=70?"Strong":s>=50?"Developing":s>0?"Needs adjustment":"Belum ada data"}
+    <script>
+        let currentUserName = localStorage.getItem("inputNama") || "Umar";
+        
+        const tzoffset = (new Date()).getTimezoneOffset() * 60000;
+        const todayKey = (new Date(Date.now() - tzoffset)).toISOString().split('T')[0];
 
-function savePerformance(){
- const questions=Math.max(0,Number(document.getElementById("questions").value||0));
- const correct=Math.min(questions,Math.max(0,Number(document.getElementById("correct").value||0)));
- performances[today]={hours:Math.max(0,Number(document.getElementById("studyHours").value||0)),questions,correct,toScore:document.getElementById("toScore").value===""?null:Number(document.getElementById("toScore").value),weakTopic:document.getElementById("weakTopic").value.trim(),review:Number(document.getElementById("reviewQuality").value)};
- saveAll();render();alert("Performance hari ini tersimpan.")
-}
-function loadPerformanceForm(){const p=performances[today]||{};document.getElementById("studyHours").value=p.hours??"";document.getElementById("questions").value=p.questions??"";document.getElementById("correct").value=p.correct??"";document.getElementById("toScore").value=p.toScore??"";document.getElementById("weakTopic").value=p.weakTopic??"";document.getElementById("reviewQuality").value=p.review??0}
-function resetPerformanceForm(){["studyHours","questions","correct","toScore","weakTopic"].forEach(id=>document.getElementById(id).value="");document.getElementById("reviewQuality").value=0}
+        document.getElementById("today").innerHTML = new Date().toLocaleDateString("id-ID", { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
 
-function renderTasks(){const box=document.getElementById("tasks");box.innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><div class="task-main"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"><span class="task-name">${esc(t.name)}</span></div><div><span class="xp">+10 XP</span><button class="delete" onclick="deleteHabit(${i})"><i class="fa-solid fa-trash"></i></button></div></div>`).join(""):"<div class='empty'>Belum ada habit.</div>";document.getElementById("habitStatus").textContent=`${tasks.filter(x=>x.done).length} / ${tasks.length} selesai`}
-function addHabit(){const el=document.getElementById("habitInput"),v=el.value.trim();if(!v)return;habits.push(v);tasks.push({name:v,done:false});el.value="";saveAll();render()}
-function deleteHabit(i){if(!confirm("Hapus habit ini?"))return;habits=habits.filter(x=>x!==tasks[i].name);tasks.splice(i,1);saveAll();render()}
-function toggleTask(i){const before=tasks[i].done;tasks[i].done=!before;xp=Math.max(0,xp+(tasks[i].done?10:-10));saveAll();render()}
+        const initialDefaultTemplate = [
+            "Bangun tepat waktu", "Olahraga", "Membaca 10 halaman", "Belajar fokus",
+            "Minum air cukup", "Merapikan kamar", "Tidur tepat waktu", "Belajar coding 30 menit", "Jurnal malam"
+        ];
 
-function addAgenda(){const title=document.getElementById("agendaTitle").value.trim(),date=document.getElementById("agendaDate").value;if(!title||!date)return alert("Isi agenda dan tanggal.");agendas.push({id:Date.now(),title,date,done:false});document.getElementById("agendaTitle").value="";document.getElementById("agendaDate").value="";saveAll();render()}
-function toggleAgenda(id){const a=agendas.find(x=>x.id===id);if(!a)return;a.done=!a.done;xp=Math.max(0,xp+(a.done?20:-20));saveAll();render()}
-function deleteAgenda(id){agendas=agendas.filter(x=>x.id!==id);saveAll();render()}
-function renderAgenda(){const box=document.getElementById("agenda");const arr=[...agendas].sort((a,b)=>a.date.localeCompare(b.date));box.innerHTML=arr.length?arr.map(a=>{const d=Math.round((parseKey(a.date)-parseKey(today))/86400000);const badge=a.done?"Selesai":d===0?"Hari Ini":d===1?"Besok":d<0?"Lewat":`H-${d}`;return `<div class="agenda ${a.done?"done":d===0?"today":""}"><div class="agenda-main"><input type="checkbox" ${a.done?"checked":""} onchange="toggleAgenda(${a.id})"><div><span class="agenda-title">${esc(a.title)}</span><span class="muted">${fmtDate(a.date)} • ${badge}</span></div></div><button class="delete" onclick="deleteAgenda(${a.id})"><i class="fa-solid fa-trash"></i></button></div>`}).join(""):"<div class='empty'>Belum ada agenda.</div>"}
+        let dailyTemplate = JSON.parse(localStorage.getItem("dailyTemplate_tracker") || "[]");
+        if(dailyTemplate.length === 0) {
+            dailyTemplate = [...initialDefaultTemplate];
+        }
 
-function calcStreak(){let d=parseKey(today),count=0;let first=performances[today]&&performanceScore(performances[today])>=70;if(!first)d.setDate(d.getDate()-1);while(true){const k=d.toISOString().slice(0,10);if(performanceScore(performances[k])>=70){count++;d.setDate(d.getDate()-1)}else break}return count}
-function bestStreak(){const keys=Object.keys(performances).sort();let best=0,run=0,prev=null;for(const k of keys){if(performanceScore(performances[k])>=70){if(prev){const diff=(parseKey(k)-parseKey(prev))/86400000;if(diff===1)run++;else run=1}else run=1;best=Math.max(best,run)}else run=0;prev=k}return best}
-function weeklyKeys(){const out=[];let d=parseKey(today);for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);out.push(x.toISOString().slice(0,10))}return out}
-function weeklyScore(){const ks=weeklyKeys(),vals=ks.map(k=>performanceScore(performances[k]));return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0}
-function renderStats(){const p=performances[today],s=performanceScore(p),a=accuracy(p);document.getElementById("heroScore").textContent=s+"%";document.getElementById("heroCircleText").textContent=s+"%";document.getElementById("accuracyMetric").textContent=a+"%";document.getElementById("hoursMetric").textContent=(p?.hours||0)+"j";document.getElementById("toMetric").textContent=p?.toScore??"—";const ks=weeklyKeys();const prev=ks.map(k=>performances[k]).filter(Boolean).map(x=>x.toScore).filter(x=>x!==null&&x!==undefined);document.getElementById("toDelta").textContent=prev.length?`TO terakhir: ${prev[prev.length-1]}`:"belum ada TO";document.getElementById("heroMessage").textContent=s>=80?"Hari ini bukan cuma sibuk — datanya menunjukkan performa yang solid.":s>=60?"Ada progres, tapi masih ada komponen yang belum kuat.":s>0?"Data menunjukkan ada aktivitas, tetapi kualitas output masih perlu diperbaiki.":"Masukkan data performance hari ini supaya tracker bisa menilai progres nyata.";document.getElementById("streak").textContent=calcStreak()+" hari"}
-function renderWeekly(){const ks=weeklyKeys(),avg=weeklyScore();document.getElementById("weeklyScore").textContent=avg;document.getElementById("weeklyGrade").textContent=grade(avg)+` • Best streak ${bestStreak()} hari`;document.getElementById("weeklyBreakdown").innerHTML=ks.map(k=>{const s=performanceScore(performances[k]);return `<div class="week-row"><span>${fmtDate(k)}</span><div class="bar-bg"><div class="bar-fill" style="width:${s}%"></div></div><b>${s}</b></div>`}).join("")}
+        let tasks = JSON.parse(localStorage.getItem("tasks_" + todayKey) || "[]");
+        if (tasks.length === 0) {
+            tasks = dailyTemplate.map(t => ({ name: t, done: false }));
+        }
 
-function renderCalendar(){const box=document.getElementById("calendar"),d=parseKey(today),y=d.getFullYear(),m=d.getMonth();document.getElementById("calendarMonth").textContent=d.toLocaleDateString("id-ID",{month:"long",year:"numeric"});const first=new Date(y,m,1).getDay();const offset=(first+6)%7;let html=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(x=>`<div class="cal-head">${x}</div>`).join("");for(let i=0;i<offset;i++)html+=`<div></div>`;const days=new Date(y,m+1,0).getDate();for(let day=1;day<=days;day++){const k=`${y}-${String(m+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`,s=performanceScore(performances[k]);html+=`<div class="cal-day ${s>=80?"done":s>0?"partial":""} ${k===today?"today":""}" title="${s}%">${day}</div>`}box.innerHTML=html}
-function renderHistory(){const ks=Object.keys(performances).sort().reverse().slice(0,7);document.getElementById("historyTable").innerHTML=ks.length?`<table class="history"><thead><tr><th>Tanggal</th><th>Score</th><th>Accuracy</th><th>Soal</th><th>TO</th></tr></thead><tbody>${ks.map(k=>{const p=performances[k],s=performanceScore(p),cl=s>=70?"pill-good":s>=50?"pill-mid":"pill-low";return `<tr><td>${fmtDate(k)}</td><td><span class="pill ${cl}">${s}%</span></td><td>${accuracy(p)}%</td><td>${p.questions||0}</td><td>${p.toScore??"—"}</td></tr>`}).join("")}</tbody></table>`:"<div class='empty'>Belum ada data performance.</div>"}
-function renderCharts(){const p=performances[today],s=performanceScore(p);if(heroChart)heroChart.destroy();heroChart=new Chart(document.getElementById("heroChart"),{type:"doughnut",data:{datasets:[{data:[s,100-s],backgroundColor:["#fff","rgba(255,255,255,.25)"],borderWidth:0}]},options:{cutout:"78%",plugins:{legend:{display:false},tooltip:{enabled:false}},events:[]}});const ks=weeklyKeys();if(trendChart)trendChart.destroy();trendChart=new Chart(document.getElementById("trendChart"),{type:"line",data:{labels:ks.map(fmtDate),datasets:[{label:"Performance",data:ks.map(k=>performanceScore(performances[k])),borderColor:"#7c3aed",backgroundColor:"rgba(124,58,237,.08)",fill:true,tension:.3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100}},plugins:{legend:{display:false}}}})}
-function render(){loadPerformanceForm();renderStats();renderTasks();renderAgenda();renderWeekly();renderCalendar();renderHistory();renderCharts();saveLocal()}
-function updateClock(){const now=new Date(),h=now.getHours(),m=now.getMinutes(),s=now.getSeconds(),remaining=24*3600-(h*3600+m*60+s);const rh=Math.floor(remaining/3600),rm=Math.floor((remaining%3600)/60);const start=new Date(now.getFullYear(),0,0),day=Math.floor((now-start)/86400000);document.getElementById("dayInfo").textContent=`Day ${day} / ${((now.getFullYear()%4===0)?366:365)}`;document.getElementById("weekInfo").textContent=`Week ${Math.ceil(day/7)}`;document.getElementById("timeRemaining").textContent=`⏳ ${rh}j ${rm}m lagi`;document.getElementById("greeting").textContent=(h<11?"☀️ Selamat Pagi, ":h<15?"🌤️ Selamat Siang, ":h<18?"🌇 Selamat Sore, ":"🌙 Selamat Malam, ")+name}
-function toggleTheme(){const dark=document.getElementById("darkToggle").checked;document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("darkToggle",dark);renderCharts()}
-function toggleSidebar(){const s=document.getElementById("sidebar");if(innerWidth<1000){s.style.display=s.style.display==="block"?"none":"block";s.style.position="fixed";s.style.zIndex=30;s.style.left="10px";s.style.top="90px";s.style.width="calc(100% - 20px)"}else s.style.display="block"}
-async function loadFirebase(){try{const r=await fetch(DB_URL);const d=await r.json();if(!d)return;if(d.nama)name=d.nama;if(d.performance)performances=d.performance;if(d.habits&&d.habits.length)habits=d.habits;if(d.tasks&&d.tasks[today])tasks=d.tasks[today];else tasks=habits.map(name=>({name,done:false}));if(d.agendas)agendas=d.agendas;if(typeof d.xp==="number")xp=d.xp;saveLocal();render()}catch(e){console.log("Firebase load skipped",e)}}
-document.getElementById("profileName").textContent=name;document.getElementById("avatar").textContent=name[0]?.toUpperCase()||"U";document.getElementById("profileAvatar").textContent=name[0]?.toUpperCase()||"U";document.getElementById("darkToggle").checked=localStorage.getItem("darkToggle")==="true";document.documentElement.dataset.theme=document.getElementById("darkToggle").checked?"dark":"light";updateClock();setInterval(updateClock,1000);render();loadFirebase();
-</script>
+        let reminders = JSON.parse(localStorage.getItem("reminders_tracker") || "[]");
+        let history = JSON.parse(localStorage.getItem("history_tracker") || "{}");
+        let xp = parseInt(localStorage.getItem("xp_tracker") || "0");
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebarContainer");
+            const overlay = document.getElementById("sidebarOverlay");
+            sidebar.classList.toggle("active");
+            overlay.classList.toggle("active");
+        }
+
+        function toggleThemeLayout() {
+            const cb = document.getElementById("darkThemeCheckbox");
+            localStorage.setItem("darkToggle", cb.checked ? "true" : "false");
+            document.documentElement.setAttribute("data-theme", cb.checked ? "dark" : "light");
+        }
+
+        function applyDynamicName(name) {
+            if(!name) name = "Umar";
+            currentUserName = name;
+            document.getElementById("profileName").innerText = name;
+            const initial = name.charAt(0).toUpperCase();
+            document.getElementById("profileAvatar").innerText = initial;
+            document.getElementById("topbarAvatar").innerText = initial;
+            updateClock();
+        }
+
+        function save() {
+            localStorage.setItem("tasks_" + todayKey, JSON.stringify(tasks));
+            localStorage.setItem("dailyTemplate_tracker", JSON.stringify(dailyTemplate));
+            localStorage.setItem("reminders_tracker", JSON.stringify(reminders));
+            
+            let done = tasks.filter(t => t.done).length;
+            let pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+            history[todayKey] = pct;
+            
+            localStorage.setItem("history_tracker", JSON.stringify(history));
+            localStorage.setItem("xp_tracker", xp);
+
+            let updatePayload = {};
+            updatePayload["tasks/" + todayKey] = tasks;
+            updatePayload["dailyTemplate"] = dailyTemplate;
+            updatePayload["reminders"] = reminders;
+            updatePayload["history"] = history;
+            updatePayload["xp"] = xp;
+            updatePayload["nama"] = currentUserName;
+
+            fetch("https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json", { 
+                method: "PATCH", 
+                body: JSON.stringify(updatePayload) 
+            }).catch(err => console.log("Firebase push error:", err));
+        }
+
+        function focusInput(type) {
+            if(type === 'habit') {
+                const w = document.getElementById("inputWrapperHabit");
+                w.style.display = w.style.display === "flex" ? "none" : "flex";
+                document.getElementById("taskInput").focus();
+            } else {
+                const w = document.getElementById("inputWrapperAgenda");
+                w.style.display = w.style.display === "flex" ? "none" : "flex";
+                document.getElementById("agendaInputTitle").focus();
+            }
+        }
+
+        function addHabitTemplate() {
+            let v = document.getElementById("taskInput").value.trim();
+            if (!v) return;
+            dailyTemplate.push(v);
+            tasks.push({ name: v, done: false });
+            document.getElementById("taskInput").value = "";
+            document.getElementById("inputWrapperHabit").style.display = "none";
+            // FIX UTAMA: Panggil update() setelah array template diubah agar langsung sinkron permanen ke Firebase
+            update();
+        }
+
+        function addUpcomingAgenda() {
+            let title = document.getElementById("agendaInputTitle").value.trim();
+            let dateVal = document.getElementById("agendaInputDate").value;
+            if(!title || !dateVal) return alert("Isi judul agenda dan tanggalnya dulu, Mar!");
+
+            reminders.push({
+                id: Date.now(),
+                title: title,
+                date: dateVal,
+                completed: false
+            });
+
+            document.getElementById("agendaInputTitle").value = "";
+            document.getElementById("agendaInputDate").value = "";
+            document.getElementById("inputWrapperAgenda").style.display = "none";
+            update();
+        }
+
+        function toggleTask(i) {
+            let before = tasks[i].done;
+            tasks[i].done = !tasks[i].done;
+            if (!before && tasks[i].done) xp += 10;
+            if (before && !tasks[i].done) xp = Math.max(0, xp - 10);
+            update();
+        }
+
+        function toggleAgenda(id) {
+            let idx = reminders.findIndex(r => r.id === id);
+            if(idx !== -1) {
+                reminders[idx].completed = !reminders[idx].completed;
+                if(reminders[idx].completed) xp += 20;
+                else xp = Math.max(0, xp - 20);
+                update();
+            }
+        }
+
+        function delTask(i) {
+            if (confirm("Hapus target kebiasaan ini dari daftar harian dan template?")) {
+                let nameToRemove = tasks[i].name;
+                tasks.splice(i, 1);
+                dailyTemplate = dailyTemplate.filter(t => t !== nameToRemove);
+                update();
+            }
+        }
+
+        function delAgenda(id) {
+            if(confirm("Hapus agenda ini?")) {
+                reminders = reminders.filter(r => r.id !== id);
+                update();
+            }
+        }
+
+         function renderTasks() {
+            let box = document.getElementById("tasks");
+            box.innerHTML = "";
+            tasks.forEach((t, i) => {
+                box.innerHTML += `
+                <div class="task-item ${t.done ? 'done' : ''}" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--bg-main); border-radius: 12px; margin-bottom: 8px;">
+                    <div class="task-left" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${i})">
+                        <span class="task-text">${t.name}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px !important; min-width: max-content;">
+                        <span class="task-xp" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">+10 XP</span>
+                        <button onclick="delTask(${i})" style="display: inline-block !important; background: transparent !important; border: none !important; cursor: pointer !important; padding: 4px 8px !important; visibility: visible !important; opacity: 1 !important; color: #ff0000 !important;">
+                            <i class="fa-solid fa-trash" style="color: #ff0000 !important; font-size: 1rem !important;"></i>
+                        </button>
+                    </div>
+                </div>`;
+            });
+        }
+
+        function renderAgendaAndAlerts() {
+            let container = document.getElementById("agendaContainer");
+            let alertBanner = document.getElementById("todayReminderBanner");
+            let alertList = document.getElementById("todayReminderList");
+            
+            container.innerHTML = "";
+            alertList.innerHTML = "";
+            
+            let hasTodayAlert = false;
+            let sortedAgenda = [...reminders].sort((a,b) => new Date(a.date) - new Date(b.date));
+
+            sortedAgenda.forEach(r => {
+                let tDate = new Date(r.date + "T00:00:00");
+                let todayMidnight = new Date(todayKey + "T00:00:00");
+                
+                let diffTime = tDate - todayMidnight;
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                let stateClass = "";
+                let badgeText = `H-${diffDays}`;
+                
+                if(diffDays === 0) {
+                    badgeText = "Hari Ini 📌";
+                    stateClass = "urgent";
+                    if(!r.completed) {
+                        hasTodayAlert = true;
+                        alertList.innerHTML += `<li>${r.title}</li>`;
+                    }
+                } else if(diffDays === 1) {
+                    badgeText = "Besok! ⚠️";
+                    stateClass = "urgent";
+                } else if(diffDays < 0) {
+                    badgeText = "Lewat";
+                }
+
+                if(r.completed) {
+                    stateClass = "completed";
+                    badgeText = "Selesai";
+                }
+
+                let formattedDate = tDate.toLocaleDateString("id-ID", {day: 'numeric', month: 'short'});
+
+                container.innerHTML += `
+                <div class="agenda-item ${stateClass}">
+                    <div class="task-left">
+                        <input type="checkbox" ${r.completed ? "checked" : ""} onchange="toggleAgenda(${r.id})">
+                        <div>
+                            <span class="agenda-text" style="font-weight:600;">${r.title}</span>
+                            <span class="agenda-date">${formattedDate} (${badgeText})</span>
+                        </div>
+                    </div>
+                    <button class="btn-del" onclick="delAgenda(${r.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>`;
+            });
+
+            alertBanner.style.display = hasTodayAlert ? "flex" : "none";
+        }
+
+        let pie, trend, heroCircle;
+
+        function renderCharts() {
+            let done = tasks.filter(t => t.done).length;
+            let pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+
+            if (heroCircle) heroCircle.destroy();
+            heroCircle = new Chart(document.getElementById("heroCircleChart"), {
+                type: "doughnut",
+                data: {
+                    datasets: [{
+                        data: [pct, 100 - pct],
+                        backgroundColor: ["#ffffff", "rgba(255, 255, 255, 0.25)"],
+                        borderWidth: 0
+                    }]
+                },
+                options: { cutout: "82%", plugins: { tooltip: { enabled: false } }, events: [] }
+            });
+
+            const dates = Object.keys(history).sort().slice(-7);
+            const chartLabels = dates.length ? dates.map(d => d.split("-")[2] + " " + new Date(d).toLocaleDateString("id-ID", {month: 'short'})) : ["16 Apr", "23 Apr", "30 Apr", "7 Mei", "15 Mei"];
+            const chartValues = dates.length ? dates.map(d => history[d]) : [45, 35, 60, 70, pct];
+
+            if (trend) trend.destroy();
+            trend = new Chart(document.getElementById("trendChart"), {
+                type: "line",
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: "Progress %", data: chartValues, borderColor: "#8b5cf6",
+                        backgroundColor: "rgba(139, 92, 246, 0.02)", fill: true, tension: 0.3, pointBackgroundColor: "#8b5cf6", pointRadius: 4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false, plugins: { legend: { display: false } },
+                    scales: { y: { min: 0, max: 100, grid: { color: "rgba(0,0,0,0.03)" } }, x: { grid: { display: false } } }
+                }
+            });
+        }
+
+        function renderHistory() {
+            let keys = Object.keys(history).sort().reverse().slice(0, 4);
+            if(keys.length === 0) keys = [todayKey];
+            let html = "<table class='history-table'>";
+            
+            keys.forEach(k => {
+                let currentPct = history[k] || 0;
+                let customStyle = "";
+                if (currentPct === 100) {
+                    customStyle = "background: rgba(16, 185, 129, 0.15) !important; color: #10b981 !important;";
+                } else if (currentPct >= 70) {
+                    customStyle = "background: rgba(14, 165, 233, 0.15) !important; color: #0ea5e9 !important;";
+                } else if (currentPct >= 40) {
+                    customStyle = "background: rgba(245, 158, 11, 0.15) !important; color: #f59e0b !important;";
+                } else {
+                    customStyle = "background: rgba(239, 68, 68, 0.15) !important; color: #ef4444 !important;";
+                }
+
+                let formattedKeyDate = new Date(k).toLocaleDateString("id-ID", { day: 'numeric', month: 'short' });
+                html += `
+                <tr>
+                    <td style="font-weight:500; padding: 12px 8px;">
+                        <i class="fa-regular fa-calendar-check" style="margin-right:6px; color: #3b82f6 !important;"></i> ${formattedKeyDate}
+                    </td>
+                    <td style="text-align:right; padding: 12px 8px;">
+                        <span style="${customStyle} font-weight: 700; padding: 6px 10px; border-radius: 8px; display: inline-block; text-align: center; min-width: 45px;">
+                            ${currentPct}%
+                        </span>
+                    </td>
+                </tr>`;
+            });
+            html += "</table>";
+            document.getElementById("history").innerHTML = html;
+        }
+            
+        function calcStreak() {
+            let s = 0;
+            let checkDate = new Date(Date.now() - tzoffset);
+        
+            let todayProgress = history[todayKey] || 0;
+            if (todayProgress < 100) {
+                checkDate.setDate(checkDate.getDate() - 1);
+            }
+        
+            while (true) {
+                let checkKey = checkDate.toISOString().split('T')[0];
+                let progress = history[checkKey] || 0;
+        
+                if (progress === 100) {
+                    s++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+        
+            document.getElementById("streak").innerText = s + " Hari";
+            return s;
+        }
+
+        function getLevel() {
+            if (xp >= 1500) return { title: "Elite", next: 3000 };
+            if (xp >= 700) return { title: "Warrior", next: 1500 };
+            if (xp >= 300) return { title: "Builder", next: 700 };
+            if (xp >= 100) return { title: "Explorer", next: 300 };
+            return { title: "Beginner", next: 100 };
+        }
+
+        function updateStats() {
+            let streak = calcStreak();
+            let currentLvl = getLevel();
+            document.getElementById("xp").innerText = xp.toLocaleString("id-ID");
+            document.getElementById("sidebarBadge").innerText = "Level " + currentLvl.title;
+            document.getElementById("xpNeeded").innerText = `${currentLvl.next - xp} XP lagi`;
+            document.getElementById("completedTasks").innerText = `${tasks.filter(t => t.done).length} / ${tasks.length}`;
+            document.getElementById("taskMiniStatus").innerText = `${tasks.filter(t => t.done).length} habit selesai`;
+            
+            let pct = tasks.length ? Math.round(tasks.filter(t => t.done).length / tasks.length * 100) : 0;
+            
+            let ach = "-";
+            if (streak >= 90)       ach = "Mythical Immortal 🌟";
+            else if (streak >= 75)  ach = "Mythical Glory 🔥";
+            else if (streak >= 60)  ach = "Mythical Honor ✨";
+            else if (streak >= 45)  ach = "Mythic 🟣";
+            else if (streak >= 30)  ach = "Legend 🟠";
+            else if (streak >= 20)  ach = "Epic 🟢";
+            else if (streak >= 15)  ach = "Grandmaster 🔵";
+            else if (streak >= 10)  ach = "Master 🟡";
+            else if (streak >= 5)   ach = "Elite ⚪";
+            else if (streak >= 3)   ach = "Warrior 🟤";
+
+            document.getElementById("achievement").innerText = ach;
+            document.getElementById("bestStreak").innerText = `Best: ${streak} Hari`;
+            
+            document.getElementById("motivation").innerText = pct >= 80 ? "Discipline today, success tomorrow." : pct >= 50 ? "Progress bagus, selesaikan sisanya!" : "Mulai langkah kecilmu dengan selesaikan satu target.";
+        }
+
+        function buildCalendarMatrix() {
+            const matrixBox = document.getElementById("calendarMatrix");
+            matrixBox.innerHTML = "";
+            for(let i = 1; i <= 28; i++) {
+                let dayString = String(i).padStart(2, '0');
+                let checkKey = `2026-06-${dayString}`;
+                let progress = history[checkKey] || 0;
+                let stateClass = "";
+                if (progress === 100) stateClass = "active-100";
+                else if (progress >= 1) stateClass = "active-50";
+                matrixBox.innerHTML += `<div class="calendar-day ${stateClass}">${i}</div>`;
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            const day = Math.floor(diff / 86400000);
+            
+            document.getElementById("dayInfo").innerHTML = `<i class="fa-solid fa-calendar" style="margin-right: 4px; color: var(--hero-blue);"></i> Day ${day} / ${((now.getFullYear() % 4 === 0) ? 366 : 365)}`;
+            if(document.getElementById("dayInfoSidebar")) {
+                document.getElementById("dayInfoSidebar").innerText = `Day ${day} / ${((now.getFullYear() % 4 === 0) ? 366 : 365)}`;
+            }
+            
+            document.getElementById("weekInfo").innerHTML = `<i class="fa-solid fa-layer-group" style="margin-right: 4px; color: var(--chart-purple);"></i> Week ${Math.ceil(day / 7)}`;
+            
+            let remainingHours = 23 - now.getHours();
+            let remainingMinutes = 59 - now.getMinutes();
+            document.getElementById("timeRemaining").innerText = `⏳ ${remainingHours}j ${remainingMinutes}m lagi`;
+            
+            const h = now.getHours();
+            let greet = h < 11 ? `☀️ Selamat Pagi, ${currentUserName}!` : h < 15 ? `🌤️ Selamat Siang, ${currentUserName}!` : h < 18 ? `🌇 Selamat Sore, ${currentUserName}!` : `🌙 Selamat Malam, ${currentUserName}!`;
+            document.getElementById("greeting").innerText = greet;
+        }
+
+        function applyDashboardSettings() {
+            const isDark = localStorage.getItem("darkToggle") === "true";
+            document.getElementById("darkThemeCheckbox").checked = isDark;
+            document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+            renderCharts();
+        }
+
+        function update() {
+            save();
+            renderTasks();
+            renderAgendaAndAlerts();
+            let done = tasks.filter(t => t.done).length;
+            let pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+            document.getElementById("bar").style.width = pct + "%";
+            document.getElementById("barPercentText").innerText = pct + "%";
+            document.getElementById("heroPercent").innerText = pct + "%";
+            renderCharts();
+            renderHistory();
+            updateStats();
+            buildCalendarMatrix();
+        }
+
+        function loadDataFromFirebase() {
+            fetch("https://daily-tracker-umar-default-rtdb.asia-southeast1.firebasedatabase.app/.json")
+                .then(res => res.json())
+                .then(data => {
+                    if (data) {
+                        if (data.history) history = data.history;
+                        if (data.xp) xp = data.xp;
+                        if (data.reminders) reminders = data.reminders;
+                        
+                        if (data.dailyTemplate && data.dailyTemplate.length > 0) {
+                            dailyTemplate = data.dailyTemplate;
+                        }
+
+                        if (data.tasks && data.tasks[todayKey]) {
+                            tasks = data.tasks[todayKey];
+                        } else {
+                            tasks = dailyTemplate.map(t => ({ name: t, done: false }));
+                        }
+                        
+                        let savedName = data.nama || localStorage.getItem("inputNama") || "Umar";
+                        applyDynamicName(savedName);
+                        update();
+                        applyDashboardSettings();
+                    }
+                }).catch(err => console.log("Firebase load error:", err));
+        }
+
+        document.getElementById("taskInput").addEventListener("keypress", e => { if (e.key === "Enter") addHabitTemplate(); });
+        setInterval(updateClock, 1000);
+
+        applyDynamicName(currentUserName);
+        updateClock();
+        loadDataFromFirebase();
+    </script>
 </body>
 </html>
